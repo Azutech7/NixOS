@@ -4,7 +4,7 @@
 
     config = lib.mkIf config.modules.programs.java.enable {
 
-        programs.java.enable = true;
+        programs.java.enable = true; 
         
     };
 }

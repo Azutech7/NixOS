@@ -33,7 +33,16 @@
     home.packages = with pkgs; [
         discord
         zoom-us
-        prismlauncher
+        environment.systemPackages = with pkgs; [
+        (prismlauncher.override {
+            jdks = [
+            jdk25
+            jdk21
+            jdk17
+            jdk8
+            ];
+        })
+        ];
         feishin
         heroic
         grim
