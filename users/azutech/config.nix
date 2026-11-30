@@ -45,6 +45,7 @@
         heroic
         grim
         slurp
+        jellyfin-media-player
     ];
 
     programs.git.enable = true;
