@@ -20,7 +20,7 @@
             discord.enable = true;
             feishin.enable = true;
             flatpak.enable = true;
-            flatpak.sover.enable = true;
+            flatpak.sober.enable = true;
             heroic-games-launcher.enable = true;
             jellyfin.enable = true;
             libreoffice.enable = true;
