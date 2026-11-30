@@ -37,7 +37,6 @@
         ./spotify-player.nix
         ./theme.nix
         ./vesktop.nix
-        ./vscodium.nix
         ./waybar.nix
         ./wayland-clipboard.nix
     ];
