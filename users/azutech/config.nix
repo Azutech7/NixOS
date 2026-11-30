@@ -18,8 +18,8 @@
 
         environment = {
             noctalia.enable = true;
+            noctalia.theme-support.enable = true;
             umbriel.enable = true;
-            umbriel.theme-support.enable = true;
         };
 
         programs = {
