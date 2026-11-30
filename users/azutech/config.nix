@@ -19,6 +19,7 @@
         environment = {
             noctalia.enable = true;
             umbriel.enable = true;
+            umbriel.theme-support.enable = true;
         };
 
         programs = {
