@@ -23,10 +23,16 @@
         ./kitty.nix
         ./mako.nix
         ./micro.nix
+        ./programs.discord.nix
+        ./programs.feishin.nix
         ./programs.flatpak.nix
         ./programs.flatpak.sober.nix
+        ./programs.heroic-games-launcher.nix
+        ./programs.jellyfin.nix
         ./programs.libreoffice.nix
         ./programs.nvf.nix
+        ./programs.prism-launcher.nix
+        ./programs.zoom.nix
         ./spotify-player.nix
         ./theme.nix
         ./vesktop.nix
