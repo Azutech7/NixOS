@@ -16,36 +16,24 @@
         theme.enable = true;
         wayland-clipboard.enable = true;
 
-        # Extra
-        #environment.cosmic.enable = true; <- broken basically
-        vscodium.enable = true;
-
-        environment.umbriel.enable = true;
-        environment.noctalia.enable = true;
-
-        programs.nvf.enable = true;
-        programs.libreoffice.enable = true;
-
-        programs.flatpak.enable = true;
-        programs.flatpak.sober.enable = true;
+        programs = {
+            discord.enable = true;
+            feishin.enable = true;
+            flatpak.enable = true;
+            flatpak.sover.enable = true;
+            heroic-games-launcher.enable = true;
+            jellyfin.enable = true;
+            libreoffice.enable = true;
+            nvf.enable = true;
+            prism-launcher.enable = true;
+            vscodium.enable = true;
+            zoom.enable = true;
+        };
     };
 
     home.packages = with pkgs; [
-        discord
-        zoom-us
-        (prismlauncher.override {
-            jdks = [
-                jdk25
-                jdk21
-                jdk17
-                jdk8
-            ];
-        })
-        feishin
-        heroic
         grim
         slurp
-        jellyfin-media-player
     ];
 
     programs.git.enable = true;

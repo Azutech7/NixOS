@@ -4,9 +4,9 @@ let
   open-vsx-pkgs = inputs.nix-vscode-extensions.extensions.${pkgs.system}.open-vsx;
 in
 {
-    options.modules.vscodium.enable = lib.mkEnableOption "vscodium";
+    options.modules.programs.vscodium.enable = lib.mkEnableOption "programs.vscodium";
 
-    config = lib.mkIf config.modules.vscodium.enable {
+    config = lib.mkIf config.modules.programs.vscodium.enable {
 
         programs.vscodium = {
             enable = true;

@@ -32,6 +32,7 @@
         ./programs.libreoffice.nix
         ./programs.nvf.nix
         ./programs.prism-launcher.nix
+        ./programs.vscodium.nix
         ./programs.zoom.nix
         ./spotify-player.nix
         ./theme.nix
