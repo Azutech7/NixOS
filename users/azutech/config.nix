@@ -18,6 +18,7 @@
 
         environment = {
             noctalia.enable = true;
+            noctalia.umbriel-support.enable = true;
             noctalia.theme-support.enable = true;
             umbriel.enable = true;
         };
