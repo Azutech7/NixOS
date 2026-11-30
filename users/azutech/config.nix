@@ -16,6 +16,11 @@
         theme.enable = true;
         wayland-clipboard.enable = true;
 
+        environment = {
+            noctalia.enable = true;
+            umbriel.enable = true;
+        };
+
         programs = {
             discord.enable = true;
             feishin.enable = true;
