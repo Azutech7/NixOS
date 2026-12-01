@@ -32,6 +32,7 @@
         ./programs.heroic-games-launcher.nix
         ./programs.jellyfin.nix
         ./programs.kdenlive.nix
+        ./programs.krita.nix
         ./programs.libreoffice.nix
         ./programs.nvf.nix
         ./programs.prism-launcher.nix

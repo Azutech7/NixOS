@@ -5,7 +5,7 @@
 - [ ] Add OBS Studio module
 - [ ] Add Blender module
 - [x] Add GIMP module
-- [ ] Add Krita module
+- [x] Add Krita module
 - [ ] Add Inkscape module
 - [ ] Add BitWarden module
 - [ ] Add Obsidian module
