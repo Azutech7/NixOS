@@ -18,4 +18,5 @@
 - [ ] Switch to the new options header format
 - [ ] Improve mutual inclusivity
 - [ ] Improve mutual exclusivity
-- [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct 
+- [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct
+- [ ] Add local DNS security system
