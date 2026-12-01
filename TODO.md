@@ -4,7 +4,7 @@
 - [x] Add Kdenlive module
 - [ ] Add OBS Studio module
 - [ ] Add Blender module
-- [ ] Add GIMP module
+- [x] Add GIMP module
 - [ ] Add Krita module
 - [ ] Add Inkscape module
 - [ ] Add BitWarden module

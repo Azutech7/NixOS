@@ -28,6 +28,7 @@
         ./programs.feishin.nix
         ./programs.flatpak.nix
         ./programs.flatpak.sober.nix
+        ./programs.gimp.nix
         ./programs.heroic-games-launcher.nix
         ./programs.jellyfin.nix
         ./programs.kdenlive.nix
