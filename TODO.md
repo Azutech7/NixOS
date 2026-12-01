@@ -1,6 +1,5 @@
 # TODO:
 
-- [ ] Switch from localhost (0.0.0.0) to more secure 127.0.0.1
 - [ ] Add VLC media player module
 - [ ] Add Kdenlive module
 - [ ] Add OBS Studio module
@@ -19,3 +18,4 @@
 - [ ] Switch to the new options format header
 - [ ] Improve mutual inclusivity
 - [ ] Improve mutual exclusivity
+- [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct 
