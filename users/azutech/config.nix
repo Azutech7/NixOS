@@ -28,11 +28,16 @@
             feishin.enable = true;
             flatpak.enable = true;
             flatpak.sober.enable = true;
+            gimp.enable = true;
             heroic-games-launcher.enable = true;
+            inkscape.enable = true;
             jellyfin.enable = true;
+            kdenlive.enable = true;
+            krita.enable = true;
             libreoffice.enable = true;
             nvf.enable = true;
             prism-launcher.enable = true;
+            vlc.enable = true;
             vscodium.enable = true;
             zoom.enable = true;
         };
