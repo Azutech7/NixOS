@@ -28,7 +28,7 @@
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
-                reverse_proxy http://localhost:4533
+                reverse_proxy https://127.0.0.1:4533
             '';
 
         };

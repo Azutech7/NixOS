@@ -43,7 +43,7 @@
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
-                reverse_proxy http://localhost:3000
+                reverse_proxy https://127.0.0.1:3000
             '';
 
             "jellyfin.azutech.cc".extraConfig = ''
@@ -51,7 +51,7 @@
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
                 handle / { redir * /jellyfin 302 }
-                handle { reverse_proxy localhost:3000 {
+                handle { reverse_proxy https://127.0.0.1:3000 {
                     header_up X-Forwarded-Prefix /jellyfin
                 }}
             '';

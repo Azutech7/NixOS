@@ -18,5 +18,7 @@
 - [ ] Switch to the new options header format
 - [ ] Improve mutual inclusivity
 - [ ] Improve mutual exclusivity
-- [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct
+- [x] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct
 - [ ] Add local DNS security system to non-server devices
+- [ ] Make Noctalia use the local weather
+- [ ] Have a home-level graphics module for referencing dependencies
