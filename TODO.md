@@ -19,4 +19,4 @@
 - [ ] Improve mutual inclusivity
 - [ ] Improve mutual exclusivity
 - [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct
-- [ ] Add local DNS security system
+- [ ] Add local DNS security system to non-server devices
