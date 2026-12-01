@@ -8,13 +8,13 @@
             image = "slskd/slskd:latest";
             autoStart = true;
             ports = [
-                "5030:5030"
-                "5031:5031"
+                "127.0.0.1:5030:5030"
+                "127.0.0.1:5031:5031"
             ];
             environmentFiles = [ "/var/lib/slskd/secrets.env" ];
             environment = {
                 TZ = "America/Los_Angeles";
-                SLSKD_WEB_BIND_ADDRESS = "0.0.0.0";
+                SLSKD_WEB_BIND_ADDRESS = "127.0.0.1";
             };
             volumes = [
                 "/var/lib/slskd:/app"

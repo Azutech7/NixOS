@@ -7,7 +7,7 @@
         virtualisation.oci-containers.containers.rdt-client = {
             image = "rogerfar/rdtclient:latest";
             autoStart = true;
-            ports = [ "6500:6500" ];
+            ports = [ "127.0.0.1:6500:6500" ];
             environment = {
                 PUID = "1000";
                 PGID = "1000";

@@ -7,7 +7,7 @@
         virtualisation.oci-containers.containers.jellyfin = {
             image = "jellyfin/jellyfin:latest";
             autoStart = true;
-            ports = [ "8096:8096" ]; # Default web UI port
+            ports = [ "127.0.0.1:8096:8096" ]; # Default web UI port
             volumes = [
                 "/var/lib/jellyfin/config:/config"
                 "/var/lib/jellyfin/cache:/cache"

@@ -7,7 +7,7 @@
         virtualisation.oci-containers.containers.feishin = {
             image = "ghcr.io/jeffvli/feishin:latest";
             autoStart = true;
-            ports = [ "9180:9180" ];
+            ports = [ "127.0.0.1:9180:9180" ];
             environment = {
                 PUID = "1000";
                 PGID = "1000";

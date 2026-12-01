@@ -7,7 +7,7 @@
         virtualisation.oci-containers.containers.navidrome = {
             image = "deluan/navidrome:latest";
             autoStart = true;
-            ports = [ "4533:4533" ];
+            ports = [ "127.0.0.1:4533:4533" ];
             environment = {
                 ND_SCANSCHEDULE = "1h";
                 ND_LOGLEVEL = "info";

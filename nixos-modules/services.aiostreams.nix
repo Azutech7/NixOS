@@ -10,7 +10,7 @@
             image = "ghcr.io/viren070/aiostreams:latest";
 
             autoStart = true;
-            ports = [ "3000:3000" ];
+            ports = [ "127.0.0.1:3000:3000" ];
 
             volumes = [ "/var/lib/aiostreams:/app/data" ];
             # Prepare Locally:
