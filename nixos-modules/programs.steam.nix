@@ -5,16 +5,16 @@
     config = lib.mkIf config.modules.programs.steam.enable {
 
         programs.steam = {
-                enable = true;
+            enable = true;
 
-                remotePlay.openFirewall = true;
-                dedicatedServer.openFirewall = true;
+            remotePlay.openFirewall = true;
+            dedicatedServer.openFirewall = true;
 
-                gamescopeSession.enable = true;
+            gamescopeSession.enable = true;
 
-                extraCompatPackages = with pkgs; [
-                    proton-ge-bin
-                ];
+            extraCompatPackages = with pkgs; [
+                proton-ge-bin
+            ];
         };
 
         programs.gamescope = {

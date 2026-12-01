@@ -1,6 +1,6 @@
 # TODO:
 
-- [ ] Add VLC media player module
+- [x] Add VLC media player module
 - [ ] Add Kdenlive module
 - [ ] Add OBS Studio module
 - [ ] Add Blender module
