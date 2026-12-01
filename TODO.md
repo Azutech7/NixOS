@@ -6,7 +6,7 @@
 - [ ] Add Blender module
 - [x] Add GIMP module
 - [x] Add Krita module
-- [ ] Add Inkscape module
+- [x] Add Inkscape module
 - [ ] Add BitWarden module
 - [ ] Add Obsidian module
 - [ ] Add Syncthing module

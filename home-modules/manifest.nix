@@ -30,6 +30,7 @@
         ./programs.flatpak.sober.nix
         ./programs.gimp.nix
         ./programs.heroic-games-launcher.nix
+        ./programs.inkscape.nix
         ./programs.jellyfin.nix
         ./programs.kdenlive.nix
         ./programs.krita.nix
