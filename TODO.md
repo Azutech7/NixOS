@@ -15,7 +15,7 @@
 - [ ] Switch to sops-nix secrets management
 - [ ] Move all programs to programs parent module
 - [ ] Move all environment to environment parent module
-- [ ] Switch to the new options format header
+- [ ] Switch to the new options header format
 - [ ] Improve mutual inclusivity
 - [ ] Improve mutual exclusivity
 - [ ] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct 
