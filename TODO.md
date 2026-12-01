@@ -1,16 +1,21 @@
 # TODO:
 
 - [ ] Switch from localhost (0.0.0.0) to more secure 127.0.0.1
-- [ ] VLC media player module
-- [ ] Kdenlive module
-- [ ] OBS Studio module
-- [ ] Blender module
-- [ ] GIMP module
-- [ ] Krita module
-- [ ] Inkscape module
-- [ ] BitWarden module
-- [ ] Obsidian module
-- [ ] Syncthing module
-- [ ] Auto fetch+rebuild module
-- [ ] ThinkFan ACPI module
-- [ ] sops-nix secrets management
+- [ ] Add VLC media player module
+- [ ] Add Kdenlive module
+- [ ] Add OBS Studio module
+- [ ] Add Blender module
+- [ ] Add GIMP module
+- [ ] Add Krita module
+- [ ] Add Inkscape module
+- [ ] Add BitWarden module
+- [ ] Add Obsidian module
+- [ ] Add Syncthing module
+- [ ] Add a auto fetch+rebuild from GitHub module
+- [ ] Add ThinkFan ACPI module
+- [ ] Switch to sops-nix secrets management
+- [ ] Move all programs to programs parent module
+- [ ] Move all environment to environment parent module
+- [ ] Switch to the new options format header
+- [ ] Improve mutual inclusivity
+- [ ] Improve mutual exclusivity
