@@ -13,6 +13,7 @@
         ./environment.cosmic.nix
         ./environment.noctalia.nix
         ./environment.umbriel.nix
+        ./environment.wayland.nix
         ./fastfetch.nix
         ./firefox.nix
         ./fuzzel.nix
@@ -29,6 +30,7 @@
         ./programs.flatpak.sober.nix
         ./programs.heroic-games-launcher.nix
         ./programs.jellyfin.nix
+        ./programs.kdenlive.nix
         ./programs.libreoffice.nix
         ./programs.nvf.nix
         ./programs.prism-launcher.nix

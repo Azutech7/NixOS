@@ -1,7 +1,7 @@
 # TODO:
 
 - [x] Add VLC media player module
-- [ ] Add Kdenlive module
+- [x] Add Kdenlive module
 - [ ] Add OBS Studio module
 - [ ] Add Blender module
 - [ ] Add GIMP module
