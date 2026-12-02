@@ -24,6 +24,7 @@
             home-manager.backup.enable = true;
 
             input.disable-usb-power-management.enable = true;
+            input.via.enable = true;
 
             network.avahi.enable = true;
             network.bluetooth.enable = true;

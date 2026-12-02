@@ -22,6 +22,7 @@
         ./common.home-manager.backup.nix
         ./common.input.disable-usb-power-management.nix
         ./common.input.touchpad.nix
+        ./common.input.via.nix
         ./common.laptop.battery-optimizations.nix
         ./common.network.anti-panic.nix
         ./common.network.avahi.nix
