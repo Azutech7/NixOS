@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-	options.modules.fastfetch.enable = lib.mkEnableOption "fastfetch";
+	options.modules.fastfetch = {
+        enable = lib.mkEnableOption "fastfetch";
+    };
 
 	config = lib.mkIf config.modules.fastfetch.enable (
         let

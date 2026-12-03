@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.programs.flatpak.sober.enable = lib.mkEnableOption "programs.flatpak.sober";
+    options.modules.programs.flatpak.sober = {
+        enable = lib.mkEnableOption "programs.flatpak.sober";
+    };
 
     config = lib.mkIf config.modules.programs.flatpak.sober.enable {
 

@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.hardware.disable-intel-amt.enable = lib.mkEnableOption "common.hardware.disable-intel-amt";
+    options.modules.common.hardware.disable-intel-amt = {
+        enable = lib.mkEnableOption "common.hardware.disable-intel-amt";
+    };
 
     config = lib.mkIf config.modules.common.hardware.disable-intel-amt.enable {
 

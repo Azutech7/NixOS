@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-	options.modules.cava.enable = lib.mkEnableOption "cava";
+	options.modules.cava = {
+        enable = lib.mkEnableOption "cava";
+    };
 
 	config = lib.mkIf config.modules.cava.enable (
         let

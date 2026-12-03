@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.fuzzel.enable = lib.mkEnableOption "fuzzel";
+    options.modules.fuzzel = {
+        enable = lib.mkEnableOption "fuzzel";
+    };
 
 	config = lib.mkIf config.modules.fuzzel.enable (
         let

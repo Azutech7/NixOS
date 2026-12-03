@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.hardware.graphics.nvidia.enable = lib.mkEnableOption "common.hardware.graphics.nvidia";
+	options.modules.common.hardware.graphics.nvidia = {
+		enable = lib.mkEnableOption "common.hardware.graphics.nvidia";
+	};
 
 	config = lib.mkIf config.modules.common.hardware.graphics.nvidia.enable {
 

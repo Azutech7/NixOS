@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.hyprland.hyprlock.enable = lib.mkEnableOption "hyprland.hyprlock";
+    options.modules.hyprland.hyprlock = {
+        enable = lib.mkEnableOption "hyprland.hyprlock";
+    };
 
     config = lib.mkIf config.modules.hyprland.hyprlock.enable (
         let

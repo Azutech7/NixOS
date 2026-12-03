@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.spotify-player.enable = lib.mkEnableOption "spotify-player";
+    options.modules.spotify-player = {
+        enable = lib.mkEnableOption "spotify-player";
+    };
 
     config = lib.mkIf config.modules.spotify-player.enable {
             

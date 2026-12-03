@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.hyprland.hyprpaper.enable = lib.mkEnableOption "hyprland.hyprpaper";
+    options.modules.hyprland.hyprpaper = {
+        enable = lib.mkEnableOption "hyprland.hyprpaper";
+    };
 
     config = lib.mkIf config.modules.hyprland.hyprpaper.enable {
     

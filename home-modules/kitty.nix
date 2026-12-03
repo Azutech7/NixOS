@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.kitty.enable = lib.mkEnableOption "kitty";
+    options.modules.kitty = {
+        enable = lib.mkEnableOption "kitty";
+    };
 
 	config = lib.mkIf config.modules.kitty.enable (
         let

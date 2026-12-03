@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.waybar.enable = lib.mkEnableOption "waybar";
+    options.modules.waybar = {
+        enable = lib.mkEnableOption "waybar";
+    };
 
 	config = lib.mkIf config.modules.waybar.enable {
 

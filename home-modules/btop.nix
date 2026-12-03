@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-	options.modules.btop.enable = lib.mkEnableOption "btop";
+	options.modules.btop = {
+        enable = lib.mkEnableOption "btop";
+    };
 
 	config = lib.mkIf config.modules.btop.enable (
         let 

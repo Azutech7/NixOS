@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.wayland-clipboard.enable = lib.mkEnableOption "wayland-clipboard";
+    options.modules.wayland-clipboard = {
+        enable = lib.mkEnableOption "wayland-clipboard";
+    };
 
     config = lib.mkIf config.modules.wayland-clipboard.enable {
 

@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.hardware.graphics.nvidia.power-fix.enable = lib.mkEnableOption "common.hardware.graphics.nvidia.power-fix";
+	options.modules.common.hardware.graphics.nvidia.power-fix = {
+        enable = lib.mkEnableOption "common.hardware.graphics.nvidia.power-fix";
+    };
 
 	config = lib.mkIf config.modules.common.hardware.graphics.nvidia.power-fix.enable {
 

@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.vesktop.enable = lib.mkEnableOption "vesktop";
+    options.modules.vesktop = {
+        enable = lib.mkEnableOption "vesktop";
+    };
 
     config = lib.mkIf config.modules.vesktop.enable {
 

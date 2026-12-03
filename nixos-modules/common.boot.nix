@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.boot.enable = lib.mkEnableOption "common.boot";
+	options.modules.common.boot = {
+        enable = lib.mkEnableOption "common.boot";
+    };
 
     config = lib.mkIf config.modules.common.boot.enable {
 

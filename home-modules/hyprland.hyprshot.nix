@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.hyprland.hyprshot.enable = lib.mkEnableOption "hyprland.hyprshot";
+    options.modules.hyprland.hyprshot = {
+        enable = lib.mkEnableOption "hyprland.hyprshot";
+    };
 
 	config = lib.mkIf config.modules.hyprland.hyprshot.enable {
 

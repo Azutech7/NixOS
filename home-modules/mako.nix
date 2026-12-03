@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 	
-    options.modules.mako.enable = lib.mkEnableOption "mako";
+    options.modules.mako = {
+        enable = lib.mkEnableOption "mako";
+    };
 
 	config = lib.mkIf config.modules.mako.enable (
         let

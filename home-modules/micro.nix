@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.micro.enable = lib.mkEnableOption "micro";
+    options.modules.micro = {
+        enable = lib.mkEnableOption "micro";
+    };
 
     config = lib.mkIf config.modules.micro.enable (
         let

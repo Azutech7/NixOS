@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.hardware.graphics.enable = lib.mkEnableOption "common.hardware.graphics";
+    options.modules.common.hardware.graphics = {
+        enable = lib.mkEnableOption "common.hardware.graphics";
+    };
 
     config = lib.mkIf config.modules.common.hardware.graphics.enable {
          

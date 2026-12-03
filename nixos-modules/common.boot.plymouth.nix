@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.boot.plymouth.enable = lib.mkEnableOption "common.boot.plymouth";
+    options.modules.common.boot.plymouth = {
+        enable = lib.mkEnableOption "common.boot.plymouth";
+    };
 
     config = lib.mkIf config.modules.common.boot.plymouth.enable {
 

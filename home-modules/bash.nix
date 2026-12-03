@@ -1,6 +1,8 @@
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.bash.enable = lib.mkEnableOption "bash";
+    options.modules.bash = {
+        enable = lib.mkEnableOption "bash";
+    };
 
     config = lib.mkIf config.modules.bash.enable (
         let
