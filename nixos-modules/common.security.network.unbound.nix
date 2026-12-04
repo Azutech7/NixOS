@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.security.network.unbound.enable = lib.mkEnableOption "common.security.network.unbound";
+	options.modules.common.security.network.unbound = {
+		enable = lib.mkEnableOption "common.security.network.unbound";
+	};
 
 	config = lib.mkIf config.modules.common.security.network.unbound.enable {
 

@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.input.via.enable = lib.mkEnableOption "common.input.via";
+    options.modules.common.input.via = {
+        enable = lib.mkEnableOption "common.input.via";
+    };
 
     config = lib.mkIf config.modules.common.input.via.enable {
         

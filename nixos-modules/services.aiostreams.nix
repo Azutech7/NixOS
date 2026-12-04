@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.aiostreams.enable = lib.mkEnableOption "services.aiostreams";
+    options.modules.services.aiostreams = {
+        enable = lib.mkEnableOption "services.aiostreams";
+    };
 
     config = lib.mkIf config.modules.services.aiostreams.enable {
 

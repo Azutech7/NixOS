@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.lidarr.enable = lib.mkEnableOption "services.lidarr";
+    options.modules.services.lidarr = {
+        enable = lib.mkEnableOption "services.lidarr";
+    };
 
     config = lib.mkIf config.modules.services.lidarr.enable {
 

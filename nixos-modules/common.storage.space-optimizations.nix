@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.storage.space-optimizations.enable = lib.mkEnableOption "common.storage.space-optimizations";
+	options.modules.common.storage.space-optimizations = {
+        enable = lib.mkEnableOption "common.storage.space-optimizations";
+    };
 
 	config = lib.mkIf config.modules.common.storage.space-optimizations.enable {
 

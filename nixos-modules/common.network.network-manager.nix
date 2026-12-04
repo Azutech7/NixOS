@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.network.network-manager.enable = lib.mkEnableOption "common.network.network-manager";
+	options.modules.common.network.network-manager = {
+		enable = lib.mkEnableOption "common.network.network-manager";
+	};
 
 	config = lib.mkIf config.modules.common.network.network-manager.enable {
 

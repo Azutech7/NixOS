@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.network.avahi.enable = lib.mkEnableOption "common.network.avahi";
+    options.modules.common.network.avahi = {
+        enable = lib.mkEnableOption "common.network.avahi";
+    };
 
     config = lib.mkIf config.modules.common.network.avahi.enable {
         

@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.prowlarr.enable = lib.mkEnableOption "services.prowlarr";
+    options.modules.services.prowlarr = {
+        enable = lib.mkEnableOption "services.prowlarr";
+    };
 
     config = lib.mkIf config.modules.services.prowlarr.enable {
 

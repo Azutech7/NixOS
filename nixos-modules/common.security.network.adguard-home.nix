@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.common.security.network.adguard-home.enable = lib.mkEnableOption "common.security.network.adguard-home";
+    options.modules.common.security.network.adguard-home = {
+        enable = lib.mkEnableOption "common.security.network.adguard-home";
+    };
 
     config = lib.mkIf config.modules.common.security.network.adguard-home.enable {
 

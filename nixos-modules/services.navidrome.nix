@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.navidrome.enable = lib.mkEnableOption "services.navidrome";
+    options.modules.services.navidrome = {
+        enable = lib.mkEnableOption "services.navidrome";
+    };
 
     config = lib.mkIf config.modules.services.navidrome.enable {
 

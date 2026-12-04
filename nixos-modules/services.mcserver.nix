@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.mcserver.enable = lib.mkEnableOption "services.mcserver";
+    options.modules.services.mcserver = {
+        enable = lib.mkEnableOption "services.mcserver";
+    };
 
     config = lib.mkIf config.modules.services.mcserver.enable {
 

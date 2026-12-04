@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.feishin.enable = lib.mkEnableOption "services.feishin";
+    options.modules.services.feishin = {
+        enable = lib.mkEnableOption "services.feishin";
+    };
 
     config = lib.mkIf config.modules.services.feishin.enable {
 

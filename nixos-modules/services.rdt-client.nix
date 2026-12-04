@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.rdt-client.enable = lib.mkEnableOption "services.rdt-client";
+    options.modules.services.rdt-client = {
+        enable = lib.mkEnableOption "services.rdt-client";
+    };
 
     config = lib.mkIf config.modules.services.rdt-client.enable {
 

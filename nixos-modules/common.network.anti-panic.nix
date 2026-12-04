@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.network.anti-panic.enable = lib.mkEnableOption "common.network.anti-panic";
+	options.modules.common.network.anti-panic = {
+		enable = lib.mkEnableOption "common.network.anti-panic";
+	};
 
 	config = lib.mkIf config.modules.common.network.anti-panic.enable {
 

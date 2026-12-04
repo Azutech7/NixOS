@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.programs.steam.enable = lib.mkEnableOption "programs.steam";
+    options.modules.programs.steam = {
+        enable = lib.mkEnableOption "programs.steam";
+    };
 
     config = lib.mkIf config.modules.programs.steam.enable {
 

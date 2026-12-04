@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.mcserver.backups.enable = lib.mkEnableOption "services.mcserver.backups";
+    options.modules.services.mcserver.backups = {
+        enable = lib.mkEnableOption "services.mcserver.backups";
+    };
 
     config = lib.mkIf config.modules.services.mcserver.backups.enable {
 

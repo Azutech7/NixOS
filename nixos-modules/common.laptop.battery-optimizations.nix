@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.laptop.battery-optimizations.enable = lib.mkEnableOption "common.laptop.battery-optimizations";
+    options.modules.common.laptop.battery-optimizations = {
+        enable = lib.mkEnableOption "common.laptop.battery-optimizations";
+    };
 
     config = lib.mkIf config.modules.common.laptop.battery-optimizations.enable {
 

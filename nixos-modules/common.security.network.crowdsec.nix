@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.security.network.crowdsec.enable = lib.mkEnableOption "common.security.network.crowdsec";
+    options.modules.common.security.network.crowdsec = {
+        enable = lib.mkEnableOption "common.security.network.crowdsec";
+    };
 
     config = lib.mkIf config.modules.common.security.network.crowdsec.enable {
 

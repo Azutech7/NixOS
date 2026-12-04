@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.flaresolverr.enable = lib.mkEnableOption "services.flaresolverr";
+    options.modules.services.flaresolverr = {
+        enable = lib.mkEnableOption "services.flaresolverr";
+    };
 
     config = lib.mkIf config.modules.services.flaresolverr.enable {
 

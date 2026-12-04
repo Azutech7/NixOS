@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-    options.modules.common.input.disable-usb-power-management.enable = lib.mkEnableOption "common.input.disable-usb-power-management";
+    options.modules.common.input.disable-usb-power-management = {
+        enable = lib.mkEnableOption "common.input.disable-usb-power-management";
+    };
 
     config = lib.mkIf config.modules.common.input.disable-usb-power-management.enable {
         

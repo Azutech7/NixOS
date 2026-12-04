@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.soularr.enable = lib.mkEnableOption "services.soularr";
+    options.modules.services.soularr = {
+        enable = lib.mkEnableOption "services.soularr";
+    };
 
     config = lib.mkIf config.modules.services.soularr.enable {
 

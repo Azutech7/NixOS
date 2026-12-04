@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.slskd.enable = lib.mkEnableOption "services.slskd";
+    options.modules.services.slskd = {
+        enable = lib.mkEnableOption "services.slskd";
+    };
 
     config = lib.mkIf config.modules.services.slskd.enable {
 

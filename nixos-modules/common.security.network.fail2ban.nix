@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.security.network.fail2ban.enable = lib.mkEnableOption "common.security.network.fail2ban";
+	options.modules.common.security.network.fail2ban = {
+        enable = lib.mkEnableOption "common.security.network.fail2ban";
+    };
 
 	config = lib.mkIf config.modules.common.security.network.fail2ban.enable {
     

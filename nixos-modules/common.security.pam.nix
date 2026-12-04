@@ -1,6 +1,8 @@
 { inputs, pkgs, lib, host, config, ... }: {
 
-	options.modules.common.security.pam.enable = lib.mkEnableOption "common.security.pam";
+	options.modules.common.security.pam = {
+        enable = lib.mkEnableOption "common.security.pam";
+    };
 
 	config = lib.mkIf config.modules.common.security.pam.enable {
 

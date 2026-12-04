@@ -1,6 +1,8 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.jellyfin.enable = lib.mkEnableOption "services.jellyfin";
+    options.modules.services.jellyfin = {
+        enable = lib.mkEnableOption "services.jellyfin";
+    };
 
     config = lib.mkIf config.modules.services.jellyfin.enable {
 

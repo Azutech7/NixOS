@@ -1,7 +1,9 @@
 { inputs, config, pkgs, lib, host, ... }: {
 
-    options.modules.services.docker.enable = lib.mkEnableOption "services.docker";
-
+    options.modules.services.docker = {
+        enable = lib.mkEnableOption "services.docker";
+    };
+    
     config = lib.mkIf config.modules.services.docker.enable {
 
         virtualisation.docker = {
