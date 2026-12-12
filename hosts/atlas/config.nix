@@ -39,6 +39,7 @@
         #services.trakt.enable = true; #DOES NOT WORK CURRENTLY
 
         services.mcserver.enable = true;
+        services.mcserver.dashboard.enable = true;
         #services.mcserver.backups.enable = true; #DOES NOT WORK CURRENTLY
 
         #services.music-stack.enable = true; #IN REPLACEMENT
@@ -53,6 +54,9 @@
         services.slskd.enable = true;
 
         services.feishin.enable = true;
+
+        services.removebg.enable = true;
+        services.pdftools.enable = true;
     };
 
     environment.systemPackages = with pkgs; [

@@ -14,7 +14,7 @@
 
             ports = [ 
                 "127.0.0.1:25565:25565"
-                #"127.0.0.1:25575:25575"
+                "127.0.0.1:25575:25575"
             ];
 
             environment = {
@@ -65,7 +65,7 @@
                     baf06ef8-2bfb-4dd9-b63b-8c3062934692
                 '';
                 ENABLE_RCON = "true";
-                RCON_PASSWORD = "syt3aBEyt8fHXXeVEAznL4KkC2pR752n";
+                #RCON_PASSWORD = "syt3aBEyt8fHXXeVEAznL4KkC2pR752n";
 
                 # World Information
                 LEVEL_SEED = "2026-10-16T20:00:00-0700"; # Time the server starts
@@ -75,6 +75,10 @@
                 STOP_SERVER_ANNOUNCE_DELAY = "20";
                 #STOP_SERVER_DELAY_COMMAND = "say Server is shutting down in 20 seconds! Saving world...";
             };
+
+            environmentFiles = [
+                "/var/lib/mcserver/rcon-admin.env"
+            ];
 
             volumes = [
                 "/var/lib/mcserver/data:/data"

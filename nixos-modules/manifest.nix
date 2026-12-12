@@ -62,10 +62,13 @@
         ./services.jellyfin.nix
         ./services.lidarr.nix
         ./services.mcserver.backups.nix
+        ./services.mcserver.dashboard.nix
         ./services.mcserver.nix
         ./services.navidrome.nix
+        ./services.pdftools.nix
         ./services.prowlarr.nix
         ./services.rdt-client.nix
+        ./services.removebg.nix
         ./services.slskd.nix
         ./services.soularr.nix
     ];
