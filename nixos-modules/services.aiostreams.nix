@@ -23,6 +23,11 @@
             # sudo chmod 755 /var/lib/aiostreams
             # sudo chmod 600 /var/lib/aiostreams/secret.env
 
+            environment = {
+                HOST = "0.0.0.0";
+                PORT = "3000";
+            };
+
 
             environmentFiles = [ "/var/lib/aiostreams/secret.env" ];
 
