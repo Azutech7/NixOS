@@ -15,6 +15,7 @@
         cd /var/lib/bg0
 
         bun install --frozen-lockfile
+        bun run build
         bun run --cwd apps/web build
 
         sudo chmod -R a+rX /var/lib/bg0
