@@ -30,7 +30,7 @@
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
-                reverse_proxy https://127.0.0.1:9180
+                reverse_proxy http://127.0.0.1:9180
             '';
 
         };

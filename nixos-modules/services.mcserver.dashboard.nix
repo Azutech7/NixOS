@@ -39,8 +39,8 @@
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
-                reverse_proxy /ws 127.0.0.1:4327
-                reverse_proxy 127.0.0.1:4326
+                reverse_proxy /ws http://127.0.0.1:4327
+                reverse_proxy http://127.0.0.1:4326
             '';
 
         };
