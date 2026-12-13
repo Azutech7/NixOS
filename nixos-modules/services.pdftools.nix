@@ -10,31 +10,30 @@
             enable = true;
             domain = "pdftools.azutech.cc";
             package = pkgs.bentopdf;
+            caddy.enable = false;
+        };
 
-            caddy = {
-                enable = true;
+        services.caddy.virtualHosts = {
+            "pdftools.azutech.cc".extraConfig = ''
+                tls {
+                    dns cloudflare {$CLOUDFLARE_API_TOKEN}
+                }
 
-                virtualHost = {
-                    hostName = "pdftools.azutech.cc"; # No backend port
+                @disallowed not method GET HEAD
+                respond @disallowed 405
 
-                    extraConfig = ''
-                        tls {
-                            dns cloudflare {$CLOUDFLARE_API_TOKEN}
-                        }
+                header {
+                    Cross-Origin-Opener-Policy "same-origin"
+                    Cross-Origin-Embedder-Policy "require-corp"
+                    X-Content-Type-Options "nosniff"
+                    Referrer-Policy "strict-origin-when-cross-origin"
+                    -Server
+                }
 
-                        @disallowed not method GET HEAD
-                        respond @disallowed 405
-
-                        header {
-                            Cross-Origin-Opener-Policy "same-origin"
-                            Cross-Origin-Embedder-Policy "require-corp"
-                            X-Content-Type-Options "nosniff"
-                            Referrer-Policy "strict-origin-when-cross-origin"
-                            -Server
-                        }
-                    '';
-                };
-            };
+                root * ${pkgs.bentopdf}
+                try_files {path} /index.html
+                file_server
+            '';
         };
 
     };
