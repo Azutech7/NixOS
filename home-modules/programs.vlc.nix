@@ -4,26 +4,35 @@
         enable = lib.mkEnableOption "programs.vlc";
     };
     
-    config = lib.mkIf config.modules.programs.vlc.enable (
-        let
-            vlc-wayland = pkgs.symlinkJoin {
-                name = "vlc";
-                paths = [ pkgs.vlc ];
-                nativeBuildInputs = [ pkgs.makeWrapper ];
-                postBuild = ''
-                    wrapProgram $out/bin/vlc \
-                        --unset DISPLAY
+    # config = lib.mkIf config.modules.programs.vlc.enable (
+    #     let
+    #         vlc-wayland = pkgs.symlinkJoin {
+    #             name = "vlc-wayland";
+    #             paths = [ pkgs.vlc ];
+    #             nativeBuildInputs = [ pkgs.makeWrapper ];
+    #             postBuild = ''
+    #                 wrapProgram $out/bin/vlc \
+    #                     --unset DISPLAY
 
-                    rm -f $out/share/applications/vlc.desktop
-                    substitute ${pkgs.vlc}/share/applications/vlc.desktop $out/share/applications/vlc.desktop \
-                        --replace-fail "${pkgs.vlc}/bin/vlc" "$out/bin/vlc"
-                '';
-            };
-        in
-        {
-            home.packages = [
-                vlc-wayland
-            ];
-        }
-    );
+    #                 rm -f $out/share/applications/vlc.desktop
+    #                 substitute ${pkgs.vlc}/share/applications/vlc.desktop $out/share/applications/vlc.desktop \
+    #                     --replace-fail "${pkgs.vlc}/bin/vlc" "$out/bin/vlc"
+    #             '';
+    #         };
+    #     in
+    #     {
+    #         home.packages = [
+    #             vlc
+    #             vlc-wayland
+    #         ];
+    #     }
+    # );
+
+    config = lib.mkIf config.modules.programs.vlc.enable {
+
+        home.packages = with pkgs; [
+            vlc
+        ];
+
+    };
 }

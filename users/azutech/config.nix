@@ -32,6 +32,7 @@
             inkscape.enable = true;
             jellyfin.enable = true;
             kdenlive.enable = true;
+            kicad.enable = true;
             krita.enable = true;
             libreoffice.enable = true;
             nvf.enable = true;
