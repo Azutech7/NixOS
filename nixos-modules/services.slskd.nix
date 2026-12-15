@@ -12,6 +12,7 @@
             ports = [
                 "127.0.0.1:5030:5030"
                 "127.0.0.1:5031:5031"
+                "172.17.0.1:5030:5030" # Bridge for lidarr
             ];
             environmentFiles = [ "/var/lib/slskd/secrets.env" ];
             environment = {
