@@ -39,7 +39,8 @@
             widgets = [
                 {
                     glances = {
-                        url = "http://127.0.0.1:61208";
+                        url = "https://glances.azutech.cc";
+                        version = 5;
                         cpu = true;
                         mem = true;
                         uptime = true;
