@@ -57,6 +57,9 @@
 
         services.removebg.enable = true;
         services.pdftools.enable = true;
+
+        services.glances.enable = true;
+        services.homepage.enable = true;
     };
 
     environment.systemPackages = with pkgs; [

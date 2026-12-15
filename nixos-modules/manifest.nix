@@ -59,6 +59,8 @@
         ./services.docker.nix
         ./services.feishin.nix
         ./services.flaresolverr.nix
+        ./services.glances.nix
+        ./services.homepage.nix
         ./services.jellyfin.nix
         ./services.lidarr.nix
         ./services.mcserver.backups.nix
