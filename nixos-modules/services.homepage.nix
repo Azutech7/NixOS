@@ -57,6 +57,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
+                                version = 5;
                                 metric = "cpu";
                                 refreshInterval = 2000;
                                 };
@@ -67,6 +68,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
+                                version = 5;
                                 metric = "memory";
                                 refreshInterval = 2000;
                                 };
@@ -77,6 +79,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
+                                version = 5;
                                 metric = "fs:/";
                                 chart = false;
                                 };
