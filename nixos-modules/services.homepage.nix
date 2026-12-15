@@ -40,7 +40,7 @@
                 {
                     glances = {
                         url = "https://glances.azutech.cc";
-                        version = 5;
+                        version = 4;
                         cpu = true;
                         mem = true;
                         uptime = true;
@@ -57,7 +57,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
-                                version = 5;
+                                version = 4;
                                 metric = "cpu";
                                 refreshInterval = 2000;
                                 };
@@ -68,7 +68,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
-                                version = 5;
+                                version = 4;
                                 metric = "memory";
                                 refreshInterval = 2000;
                                 };
@@ -79,7 +79,7 @@
                                 widget = {
                                 type = "glances";
                                 url = "https://glances.azutech.cc";
-                                version = 5;
+                                version = 4;
                                 metric = "fs:/";
                                 chart = false;
                                 };
