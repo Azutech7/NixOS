@@ -11,7 +11,7 @@
             allowedHosts = "localhost:8082,127.0.0.1:8082,dashboard.azutech.cc";
 
             environmentFiles = [
-                "/var/lib/homepage/secrets.env";
+                "/var/lib/homepage/secrets.env"
             ];
 
             settings = {
