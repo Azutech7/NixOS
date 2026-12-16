@@ -68,7 +68,7 @@
                             maximumFractionDigits = 1;
                         };
                     };
-                };
+                }
             ];
 
             services = [
