@@ -10,12 +10,31 @@
             enable = true;
             allowedHosts = "localhost:8082,127.0.0.1:8082,dashboard.azutech.cc";
 
+            environmentFiles = [
+                "/var/lib/homepage/secrets.env";
+            ];
+
             settings = {
                 title = "Atlas";
-                layout = {
+
+                theme = "dark";
+                color = "neutral";
+                headerStyle = "clean"; # Options: "underlined", "boxed", "clean", "boxedWidgets"
+                cardBlur = "sm"; # Options: "sm", "md", "lg", "xl", or remove if using solid surfaces
+                hideVersion = true;
+
+                groups = [ # IN ORDER
+                    "System Monitoring"
+                    "Networking"
+                    "Media"
+                    "Games"
+                    "Tools"
+                ];
+
+                layout = { # NOT IN ORDER
                     "System Monitoring" = {
                         style = "row";
-                        columns = 3;
+                        columns = 5;
                     };
                     "Networking" = {
                         style = "row";
@@ -23,7 +42,7 @@
                     };
                     "Media" = {
                         style = "row";
-                        columns = 5;
+                        columns = 6;
                     };
                     "Games" = {
                         style = "row";
@@ -38,15 +57,18 @@
 
             widgets = [
                 {
-                    glances = {
-                        url = "https://glances.azutech.cc";
-                        version = 4;
-                        cpu = true;
-                        mem = true;
-                        uptime = true;
-                        cputemp = true;
+                    openmeteo = {
+                        label = "San Diego";
+                        latitude = 32.937012;
+                        longitude = -117.098145;
+                        timezone = "America/Los_Angeles";
+                        units = "metric";
+                        cache = 5;
+                        format = {
+                            maximumFractionDigits = 1;
+                        };
                     };
-                }
+                };
             ];
 
             services = [
@@ -55,33 +77,55 @@
                         {
                             "CPU" = {
                                 widget = {
-                                type = "glances";
-                                url = "https://glances.azutech.cc";
-                                version = 4;
-                                metric = "cpu";
-                                refreshInterval = 2000;
+                                    type = "glances";
+                                    url = "https://glances.azutech.cc";
+                                    version = 4;
+                                    metric = "cpu";
+                                    refreshInterval = 2000;
                                 };
                             };
                         }
                         {
                             "Memory" = {
                                 widget = {
-                                type = "glances";
-                                url = "https://glances.azutech.cc";
-                                version = 4;
-                                metric = "memory";
-                                refreshInterval = 2000;
+                                    type = "glances";
+                                    url = "https://glances.azutech.cc";
+                                    version = 4;
+                                    metric = "memory";
+                                    refreshInterval = 2000;
                                 };
                             };
                         }
                         {
                             "Disk Usage" = {
                                 widget = {
-                                type = "glances";
-                                url = "https://glances.azutech.cc";
-                                version = 4;
-                                metric = "fs:/";
-                                chart = false;
+                                    type = "glances";
+                                    url = "https://glances.azutech.cc";
+                                    version = 4;
+                                    metric = "fs:/";
+                                    chart = false;
+                                };
+                            };
+                        }
+                        {
+                            "Top Processes" = {
+                                widget = {
+                                        type = "glances";
+                                        url = "https://glances.azutech.cc";
+                                        version = 4;
+                                        metric = "process";
+                                        refreshInterval = 5000;
+                                };
+                            };
+                        }
+                        {
+                            "Containers" = {
+                                widget = {
+                                    type = "glances";
+                                    url = "https://glances.azutech.cc";
+                                    version = 4;
+                                    metric = "containers";
+                                    refreshInterval = 5000;
                                 };
                             };
                         }
@@ -94,6 +138,11 @@
                                 icon = "adguard-home.png";
                                 href = "https://adguard.azutech.cc";
                                 description = "DNS filtering & query stats";
+
+                                type = "adguard";
+                                url = "http://127.0.0.1:3000";
+                                #username = "{{HOMEPAGE_VAR_ADGUARD_USER}}";
+                                #password = "{{HOMEPAGE_VAR_ADGUARD_PASS}}";
                             };
                         }
                         {
@@ -120,9 +169,25 @@
                     "Media" = [
                         {
                             "AIOStreams" = {
-                                icon = "jellyfin.png";
+                                icon = "aiostreams.png";
                                 href = "https://aiostreams.azutech.cc";
-                                description = "Stream aggregator & client";
+                                description = "Stream aggregator";
+                            };
+                        }
+                        {
+                            "Jellyfin" = {
+                                icon = "jellyfin.png";
+                                href = "https://jellyfin.azutech.cc";
+                                description = "Stream client";
+
+                                widget = {
+                                    type = "jellyfin";
+                                    url = "http://127.0.0.1:3000/jellyfin";
+                                    key = "{{HOMEPAGE_VAR_JELLYFIN_KEY}}";
+
+                                    enableBlocks = true;
+                                    enableNowPlaying = true;
+                                };
                             };
                         }
                         {
@@ -130,6 +195,12 @@
                                 icon = "lidarr.png";
                                 href = "https://lidarr.azutech.cc";
                                 description = "Music library & release automation";
+
+                                widget = {
+                                    type = "lidarr";
+                                    url = "http://127.0.0.1:8686";
+                                    key = "{{HOMEPAGE_VAR_LIDARR_KEY}}"
+                                };
                             };
                         }
                         {
@@ -137,6 +208,14 @@
                                 icon = "navidrome.png";
                                 href = "https://navidrome.azutech.cc";
                                 description = "Subsonic music server";
+
+                                widget = {
+                                    type = "navidrome";
+                                    url = "http://127.0.0.1:4533";
+                                    user = "{{HOMEPAGE_VAR_NAVIDROME_USER}}";
+                                    token = "{{HOMEPAGE_VAR_NAVIDROME_TOKEN}}";
+                                    salt = "{{HOMEPAGE_VAR_NAVIDROME_SALT}}";
+                                };
                             };
                         }
                         {
@@ -151,6 +230,12 @@
                                 icon = "slskd.png";
                                 href = "https://slskd.azutech.cc";
                                 description = "Soulseek client & transfers";
+
+                                widget = {
+                                    type = "slskd";
+                                    url = "http://127.0.0.1:5030";
+                                    key = "{{HOMEPAGE_VAR_SLSKD_KEY}}";
+                                };
                             };
                         }
                     ];
@@ -170,14 +255,14 @@
                     "Tools" = [
                         {
                             "PDF Tools (BentoPDF)" = {
-                                icon = "pdf.png";
+                                icon = "bentopdf.png";
                                 href = "https://pdftools.azutech.cc";
                                 description = "Local browser PDF utilities";
                             };
                         }
                         {
                             "Remove BG (bg0)" = {
-                                icon = "image.png";
+                                icon = "removedotbg.png";
                                 href = "https://removebg.azutech.cc";
                                 description = "Local background removal";
                             };
@@ -185,6 +270,11 @@
                     ];
                 }
             ];
+        };
+
+        systemd.services.homepage-dashboard.environment = {
+            HOMEPAGE_AUTH_ENABLED = "true";
+            HOMEPAGE_EXTERNAL_URL = "https://dashboard.azutech.cc";
         };
 
         services.caddy.virtualHosts = {
