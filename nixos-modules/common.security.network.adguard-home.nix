@@ -10,6 +10,8 @@
             enable = true;
             openFirewall = true;
 
+            mutableSettings = false;
+
             settings = {
 
                 http = {
@@ -30,6 +32,15 @@
                 filtering = {
                     protection_enabled = true;
                     filtering_enabled = true;
+
+                    rewrites_enabled = true;
+                    rewrites = [
+                        {
+                            domain = "*.azutech.cc";
+                            answer = "100.118.213.98";
+                            enabled = true;
+                        }
+                    ];
                 };
 
                 # Declarative blocklists fetched and auto-updated automatically
