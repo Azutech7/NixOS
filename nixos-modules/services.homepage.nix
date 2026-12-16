@@ -199,7 +199,7 @@
                                 widget = {
                                     type = "lidarr";
                                     url = "http://127.0.0.1:8686";
-                                    key = "{{HOMEPAGE_VAR_LIDARR_KEY}}"
+                                    key = "{{HOMEPAGE_VAR_LIDARR_KEY}}";
                                 };
                             };
                         }
