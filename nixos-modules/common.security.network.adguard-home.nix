@@ -26,6 +26,10 @@
                     upstream_dns = [
                         "127.0.0.1:5335" # Assuming Unbound is listening here
                     ];
+
+                    bootstrap_dns = [
+                        "127.0.0.1:5335"
+                    ];
                 };
 
                 # Fully declarative list management
