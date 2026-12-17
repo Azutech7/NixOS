@@ -1,3 +1,6 @@
+# Copyright (C) 2026 Mason Heuberger (Azutech)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
 { inputs, pkgs, lib, host, config, ... }: {
     
     imports = [
@@ -59,7 +62,7 @@
         services.pdftools.enable = true;
 
         services.glances.enable = true;
-        services.homepage.enable = true;
+        #services.homepage.enable = true;
     };
 
     environment.systemPackages = with pkgs; [

@@ -1,3 +1,7 @@
+# SPDX-FileCopyrightText: 2021 Jan Warchoł
+# SPDX-License-Identifier: MIT
+# SPDX-FileComment: Source: https://github.com/jan-warchol/selenized
+
 { inputs, pkgs, lib, config, ... }: 
 
 {

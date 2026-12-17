@@ -1,3 +1,5 @@
+# NTS - add lic if modified
+
 { inputs, pkgs, lib, config, ... }: {
 
     #modules = {
