@@ -6,6 +6,8 @@
     options.modules.environment.noctalia = {
         enable = lib.mkEnableOption "environment.noctalia";
 
+        greeter.enable = lib.mkEnableOption "environment.noctalia.greeter";
+
         include-recommended = lib.mkOption {
             type = lib.types.bool;
             default = true;
@@ -18,6 +20,21 @@
             {
                 programs.noctalia.enable = true;
             }
+
+            (lib.mkIf config.modules.environment.noctalia.greeter.enable {
+                services.displayManager.noctalia-greeter = {
+                    enable = true;
+                    settings = {
+                        cursor.size = 24;
+                        keyboard.layout = "us";
+                    };
+                    cursorTheme = {
+                        package = pkgs.phinger-cursors;
+                        name = "phinger-cursors-dark";
+                    };
+                };
+
+            })
 
             (lib.mkIf config.modules.environment.noctalia.include-recommended {
                 programs.noctalia.recommendedServices.enable = true;

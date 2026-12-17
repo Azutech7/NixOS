@@ -49,15 +49,15 @@
             storage.space-optimizations.enable = true;
         };
 
-        environment.cosmic = {
+        environment.noctalia = {
             enable = true;
-            make-default = true;
             greeter.enable = true;
         };
-
-        environment.noctalia.enable = true;
-        environment.umbriel.enable = true;
-
+        environment.umbriel = {
+            enable = true;
+            make-default = true;
+        };
+        
         programs.firefox.enable = true;
         programs.flatpak.enable = true;
         programs.java.enable = true;

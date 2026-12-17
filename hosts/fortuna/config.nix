@@ -48,10 +48,13 @@
             storage.space-optimizations.enable = true;
         };
 
-        environment.cosmic = {
+        environment.noctalia = {
+            enable = true;
+            greeter.enable = true;
+        };
+        environment.umbriel = {
             enable = true;
             make-default = true;
-            greeter.enable = true;
         };
 
         programs.firefox.enable = true;
