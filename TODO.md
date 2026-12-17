@@ -22,3 +22,5 @@
 - [ ] Add local DNS security system to non-server devices
 - [ ] Make Noctalia use the local weather
 - [ ] Have a home-level graphics module for referencing dependencies
+- [ ] Noctalia greeter instead of Cosmic
+- [ ] sops-nix secrets management
