@@ -55,6 +55,8 @@
                 
                 ./nixos-modules/manifest.nix
 
+                { networking.hostName = nixpkgs.lib.mkForce "<HOST_NAME>"; }
+
                 home-manager.nixosModules.home-manager
                 {
                     home-manager.useGlobalPkgs = true;
@@ -74,7 +76,6 @@
                             home.stateVersion = inputs.nixpkgs.lib.mkForce "25.11";
                         };
                     };
-
                 }
             ];
         };
@@ -89,6 +90,8 @@
                 ./hosts/tyche/config.nix
                 
                 ./nixos-modules/manifest.nix
+
+                { networking.hostName = nixpkgs.lib.mkForce "tyche"; }
 
                 home-manager.nixosModules.home-manager
                 {
@@ -109,7 +112,6 @@
                             home.stateVersion = inputs.nixpkgs.lib.mkForce "25.11";
                         };
                     };
-
                 }
             ];
         };
@@ -123,6 +125,8 @@
                 ./hosts/atlas/config.nix
                 
                 ./nixos-modules/manifest.nix
+
+                { networking.hostName = nixpkgs.lib.mkForce "atlas"; }
 
                 home-manager.nixosModules.home-manager
                 {
@@ -143,7 +147,6 @@
                             home.stateVersion = inputs.nixpkgs.lib.mkForce "25.11";
                         };
                     };
-
                 }
             ];
         };
@@ -157,6 +160,8 @@
                 ./hosts/sambar/config.nix
                 
                 ./nixos-modules/manifest.nix
+
+                { networking.hostName = nixpkgs.lib.mkForce "sambar"; }
 
                 home-manager.nixosModules.home-manager
                 {
@@ -177,7 +182,6 @@
                             home.stateVersion = inputs.nixpkgs.lib.mkForce "25.11";
                         };
                     };
-
                 }
             ];
         };
