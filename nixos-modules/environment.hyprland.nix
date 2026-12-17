@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, config, pkgs, lib, host, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     options.modules.environment.hyprland = {
 			enable = lib.mkEnableOption "environment.hyprland";
 		};

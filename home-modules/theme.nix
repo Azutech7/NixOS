@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, config, lib, pkgs, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     # OPTIONS BLOCK
     options.modules.theme = {
         enable = lib.mkEnableOption "theme";

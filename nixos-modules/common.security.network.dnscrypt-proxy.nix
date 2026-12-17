@@ -1,36 +1,37 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, pkgs, lib, host, config, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
-	options.modules.common.security.network.dnscrypt-proxy = {
-		enable = lib.mkEnableOption "common.security.network.dnscrypt-proxy";
-	};
+{
+    options.modules.common.security.network.dnscrypt-proxy = {
+        enable = lib.mkEnableOption "common.security.network.dnscrypt-proxy";
+    };
 
-	config = lib.mkIf config.modules.common.security.network.dnscrypt-proxy.enable {
+    config = lib.mkIf config.modules.common.security.network.dnscrypt-proxy.enable {
 
-		services.dnscrypt-proxy = {
-				enable = true;
-				settings = {
-				
-				server_names = [ "cloudflare" "quad9-dnscrypt-main" ];
-				
-				listen_addresses = [ "127.0.0.1:5300" ];
+        services.dnscrypt-proxy = {
+            enable = true;
+                settings = {
 
-				require_dnssec = true;
-				require_nofilter = false;
-				require_nolog = true;
+                server_names = [ "cloudflare" "quad9-dnscrypt-main" ];
 
-				ipv6_servers = false;
-			};
-		};
+                listen_addresses = [ "127.0.0.1:5300" ];
 
-		networking = {
-			nameservers = lib.mkForce [ "127.0.0.1" ];
-			networkmanager.dns = lib.mkForce "none";
-		};
+                require_dnssec = true;
+                require_nofilter = false;
+                require_nolog = true;
 
-		services.resolved.enable = lib.mkForce false;
+                ipv6_servers = false;
+            };
+        };
 
-	};
+        networking = {
+            nameservers = lib.mkForce [ "127.0.0.1" ];
+            networkmanager.dns = lib.mkForce "none";
+        };
+
+        services.resolved.enable = lib.mkForce false;
+
+    };
 }

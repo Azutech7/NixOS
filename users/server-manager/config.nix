@@ -1,7 +1,8 @@
 # NTS - add lic if modified
 
-{ inputs, pkgs, lib, config, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     #modules = {
         #bash.enable = true;
         #btop.enable = true;

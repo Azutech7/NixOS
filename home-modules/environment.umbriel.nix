@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, config, lib, pkgs, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     options.modules.environment.umbriel.enable = lib.mkEnableOption "environment.umbriel";
 
     config = lib.mkIf config.modules.environment.umbriel.enable {

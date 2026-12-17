@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, pkgs, lib, config, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     imports = [
         ./theme-profile.selenized.nix
     ];

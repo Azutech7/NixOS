@@ -1,8 +1,9 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 
-{ inputs, pkgs, lib, host, config, ... }: {
+{ inputs, config, lib, pkgs, ... }: 
 
+{
     options.modules.common.hardware.disable-intel-amt = {
         enable = lib.mkEnableOption "common.hardware.disable-intel-amt";
     };
