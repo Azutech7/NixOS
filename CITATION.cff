@@ -1,0 +1,31 @@
+cff-version: 1.2.0
+message: "If you use or adapt this NixOS configuration, please cite it using this metadata."
+title: "Azutech7/NixOS"
+type: software
+authors:
+  - family-names: "Heuberger"
+    given-names: "Mason"
+    alias: "Azutech"
+repository-code: "https://github.com/Azutech7/NixOS"
+license: "AGPL-3.0-or-later"
+keywords:
+  - nixos
+  - nix
+  - nix-flakes
+  - dotfiles
+  - linux-rice
+references:
+  - type: software
+    title: "NixOS / Nixpkgs"
+    authors:
+      - name: "NixOS Contributors"
+    repository-code: "https://github.com/NixOS/nixpkgs"
+    url: "https://nixos.org"
+    license: "MIT"
+  - type: software
+    title: "Nix"
+    authors:
+      - name: "Nix Contributors"
+    repository-code: "https://github.com/NixOS/nix"
+    url: "https://nixos.org"
+    license: "LGPL-2.1-only"
