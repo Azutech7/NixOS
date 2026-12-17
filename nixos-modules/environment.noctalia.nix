@@ -25,12 +25,12 @@
                 services.displayManager.noctalia-greeter = {
                     enable = true;
                     settings = {
-                        cursor.size = 24;
+                        cursor = {
+                            theme = "phinger-cursors-dark";
+                            size = 24;
+                            path = pkgs.phinger-cursors;
+                        };
                         keyboard.layout = "us";
-                    };
-                    cursorTheme = {
-                        package = pkgs.phinger-cursors;
-                        name = "phinger-cursors-dark";
                     };
                 };
 
