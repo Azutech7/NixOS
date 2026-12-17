@@ -21,6 +21,6 @@
 - [x] Migrate from localhost reference to 127.0.0.1 ipv4 loopback direct
 - [ ] Add local DNS security system to non-server devices
 - [ ] Make Noctalia use the local weather
-- [ ] Have a home-level graphics module for referencing dependencies
+- [ ] Have a home-level graphics module for referencing dependencies <- I think there is like osConfig or smth for this
 - [ ] Noctalia greeter instead of Cosmic
 - [ ] sops-nix secrets management
