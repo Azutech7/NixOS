@@ -3,9 +3,9 @@
 
 { inputs, config, lib, pkgs, ... }: {
 
-    options.modules.hyprland.hypridle = {
-        enable = lib.mkEnableOption "hyprland.hypridle";
-    };
+		options.modules.hyprland.hypridle = {
+				enable = lib.mkEnableOption "hyprland.hypridle";
+		};
 
 	config = lib.mkIf config.modules.hyprland.hypridle.enable {
 

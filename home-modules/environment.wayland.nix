@@ -8,6 +8,7 @@
 	config = lib.mkIf config.modules.environment.wayland.enable {
 
         home.sessionVariables = {
+            # For some compatability
             QT_QPA_PLATFORM = "wayland;xcb";
         };
 		

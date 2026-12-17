@@ -57,7 +57,7 @@
                 };
 
                 keybinds = {
-                    # --- Core Applications & Noctalia Shell ---
+                    # -- Core Applications & Noctalia Shell --
                     "Mod+R" = "spawn noctalia msg panel-toggle launcher";
                     "Mod+T" = "spawn kitty";
                     "Mod+E" = "spawn nautilus";
@@ -66,31 +66,31 @@
                     "Mod+N" = "spawn noctalia msg panel-toggle control-center";
                     "Mod+Shift+L" = "spawn noctalia msg lock";
 
-                    # --- Window Management ---
+                    # -- Window Management --
                     "Mod+Q" = "window-close";
                     "Mod+F" = "window-toggle-fullscreen";
                     "Mod+V" = "window-toggle-floating";
                     "Mod+C" = "window-center";
 
-                    # --- Focus Movement ---
+                    # -- Focus Movement --
                     "Mod+Left" = "window-focus-left";
                     "Mod+Down" = "window-focus-down";
                     "Mod+Up" = "window-focus-up";
                     "Mod+Right" = "window-focus-right";
 
-                    # --- Move / Swap Windows ---
+                    # -- Move / Swap Windows --
                     "Mod+Shift+Left" = "window-move-left";
                     "Mod+Shift+Down" = "window-move-down";
                     "Mod+Shift+Up" = "window-move-up";
                     "Mod+Shift+Right" = "window-move-right";
 
-                    # --- Move Window to Next/Previous Workspace ---
+                    # -- Move Window to Next/Previous Workspace --
                     "Mod+Ctrl+Down" = "window-move-to-workspace-next";
                     "Mod+Ctrl+Right" = "window-move-to-workspace-next";
                     "Mod+Ctrl+Up" = "window-move-to-workspace-previous";
                     "Mod+Ctrl+Left" = "window-move-to-workspace-previous";
 
-                    # --- Workspaces (Explicit 1-10) ---
+                    # -- Workspaces (Explicit 1-10) --
                     "Mod+1" = "workspace-switch 1";
                     "Mod+2" = "workspace-switch 2";
                     "Mod+3" = "workspace-switch 3";
@@ -102,7 +102,7 @@
                     "Mod+9" = "workspace-switch 9";
                     "Mod+0" = "workspace-switch 10";
 
-                    # --- Move Window to Workspace (Explicit 1-10) ---
+                    # -- Move Window to Workspace (Explicit 1-10) --
                     "Mod+Shift+1" = "window-move-to-workspace 1";
                     "Mod+Shift+2" = "window-move-to-workspace 2";
                     "Mod+Shift+3" = "window-move-to-workspace 3";
@@ -114,7 +114,7 @@
                     "Mod+Shift+9" = "window-move-to-workspace 9";
                     "Mod+Shift+0" = "window-move-to-workspace 10";
 
-                    # --- Cycle Workspaces & Monitors ---
+                    # -- Cycle Workspaces & Monitors --
                     "Mod+Page_Down" = "workspace-next";
                     "Mod+Page_Up" = "workspace-previous";
                     "Mod+Comma" = "output-focus-previous";
@@ -122,7 +122,7 @@
                     "Mod+Shift+Comma" = "window-move-to-output-previous";
                     "Mod+Shift+Period" = "window-move-to-output-next";
 
-                    # --- Hardware Keys: Audio & Media ---
+                    # -- Hardware Keys: Audio & Media --
                     "XF86AudioRaiseVolume" = "spawn wpctl set-volume -l 1.0 @DEFAULT_AUDIO_SINK@ 5%+";
                     "XF86AudioLowerVolume" = "spawn wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-";
                     "XF86AudioMute" = "spawn wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle";
@@ -132,19 +132,19 @@
                     "XF86AudioNext" = "spawn playerctl next";
                     "XF86AudioPrev" = "spawn playerctl previous";
 
-                    # --- Hardware Keys: Screen & Keyboard Backlight ---
+                    # -- Hardware Keys: Screen & Keyboard Backlight --
                     "XF86MonBrightnessUp" = "spawn brightnessctl set +5%";
                     "XF86MonBrightnessDown" = "spawn brightnessctl set 5%-";
                     "XF86KbdBrightnessUp" = "spawn brightnessctl --device='*::kbd_backlight' set +10%";
                     "XF86KbdBrightnessDown" = "spawn brightnessctl --device='*::kbd_backlight' set 10%-";
 
-                    # --- Screenshots ---
+                    # -- Screenshots --
                     # "Mod+P" = "spawn sh -c 'grim -g \"$(slurp)\" | wl-copy'";
                     # "Mod+Shift+P" = "spawn sh -c 'grim | wl-copy'";
                     "Mod+P" = "spawn noctalia msg screenshot-region --no-annotate";
                     "Mod+Shift+P" = "spawn noctalia msg screenshot-region --annotate";
 
-                    # --- Compositor Session ---
+                    # -- Compositor Session --
                     "Mod+Slash" = "cheatsheet-toggle";
                 };
 

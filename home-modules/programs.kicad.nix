@@ -7,6 +7,7 @@
         enable = lib.mkEnableOption "programs.kicad";
     };
     
+    # -- BROKEN --
     # config = lib.mkIf config.modules.programs.kicad.enable (
     #     let
     #         kicad-xwayland = pkgs.symlinkJoin {

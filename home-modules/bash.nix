@@ -14,7 +14,6 @@
             hexToDecStr = hex: toString (builtins.fromJSON (builtins.readFile (pkgs.runCommand "hex" {} "echo 0x${hex} > $out")));
             toDec = hex: toString (lib.attrsets.getAttrFromPath ["v"] (builtins.fromTOML "v = 0x${hex}"));
         
-            # c = builtins.substring start length string;
             colorRed = toDec (builtins.substring 0 2 color);
             colorGreen = toDec (builtins.substring 2 2 color);
             colorBlue = toDec (builtins.substring 4 2 color);
@@ -32,6 +31,9 @@
                     MICRO_TRUECOLOR = 1;
                 };
         
+                # Appears as:
+                # ╭───(HH:MM:SS)─(USER@HOST)─(SHORT_PATH)
+                # ╰─$ 
                 initExtra = ''
                     PS1='\n${promptColor}╭───(\t)─(\u@\h)─(\w)\n${promptColor}╰─\$ ${reset}'
                     clear && fastfetch
