@@ -24,4 +24,10 @@
 - [ ] Have a home-level graphics module for referencing dependencies <- I think there is like osConfig or smth for this
 - [x] Noctalia greeter instead of Cosmic
 - [ ] sops-nix secrets management
-- [ ] Use 'let' shortcuts
+- [ ] Use 'let' shortcuts -> 'let cfg = ... in {...}'
+- [ ] Add Matrix (client) home module
+- [ ] Set up Matrix server cause why not
+- [ ] Migrate to Headscale (vs Tailscale: current)
+- [ ] Host IT-Tools (and/or CyberChef)
+- [x] Host a PDF web tool (Bento PDF) cause Adobe logins are slow
+- [x] Host a replacement for remove.bg (bg0) since they sold out to Canva
