@@ -18,9 +18,9 @@
             # and cooling, but blocks the deepest, most unstable power-saving sleep states)
             "processor.max_cstate=1" 
 
-            # Disable PCIe Active State Power Management (ASPM). 
-            # This is the #1 cause of random low-load crashes on Linux servers. It stops 
-            # your NVMe drives, network cards, and chipset links from aggressively dropping 
+            # Disable PCIe Active State Power Management (ASPM).
+            # This is the #1 cause of random low-load crashes on Linux servers.
+            # It stops NVMe drives, network cards, and chipset links from aggressively dropping 
             # into low-power states and failing to wake up when traffic is low (~12%).
             "pcie_aspm=off" 
 
@@ -28,7 +28,11 @@
             "libata.force=noncq,nonscq" # (Optional, or use driver defaults, but keep link PM in mind)
         ];
 
-        boot.blacklistedKernelModules = [ "mei" "mei_me" "mei_hdcp" ];
+        boot.blacklistedKernelModules = [
+            "mei"
+            "mei_me"
+            "mei_hdcp"
+        ];
 
         powerManagement.cpuFreqGovernor = lib.mkDefault "performance";
 

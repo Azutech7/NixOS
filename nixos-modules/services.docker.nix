@@ -19,7 +19,9 @@
             };
         };
 
-        networking.firewall.trustedInterfaces = [ "docker0" ];
+        networking.firewall.trustedInterfaces = [
+            "docker0"
+        ];
 
     };
 }

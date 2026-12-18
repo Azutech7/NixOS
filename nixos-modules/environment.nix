@@ -3,6 +3,11 @@
 
 { inputs, config, lib, pkgs, ... }: 
 
+############################################
+####       !! MUST BE IMPROVED !!       ####
+#### DO NOT TRUST TO ALWAYS PROTECT YOU ####
+############################################
+
 {
     options.modules.environment = {
         enable = lib.mkEnableOption "environment";

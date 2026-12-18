@@ -13,12 +13,17 @@
         virtualisation.oci-containers.containers.lidarr = {
             image = "lscr.io/linuxserver/lidarr:develop";
             autoStart = true;
-            ports = [ "127.0.0.1:8686:8686" ];
+
+            ports = [
+                "127.0.0.1:8686:8686"
+            ];
+
             environment = {
                 PUID = "1000";
                 PGID = "1000";
                 TZ = "America/Los_Angeles";
             };
+            
             volumes = [
                 "/var/lib/lidarr/config:/config"
                 "/var/lib/media/music:/music" # Write access to organize and tag media

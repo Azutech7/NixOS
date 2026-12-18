@@ -14,9 +14,14 @@
             enable = true;
                 settings = {
 
-                server_names = [ "cloudflare" "quad9-dnscrypt-main" ];
+                server_names = [
+                    "cloudflare"
+                    "quad9-dnscrypt-main"
+                ];
 
-                listen_addresses = [ "127.0.0.1:5300" ];
+                listen_addresses = [
+                    "127.0.0.1:5300"
+                ];
 
                 require_dnssec = true;
                 require_nofilter = false;
@@ -27,7 +32,9 @@
         };
 
         networking = {
-            nameservers = lib.mkForce [ "127.0.0.1" ];
+            nameservers = lib.mkForce [
+                "127.0.0.1"
+            ];
             networkmanager.dns = lib.mkForce "none";
         };
 

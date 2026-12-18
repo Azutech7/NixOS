@@ -33,8 +33,14 @@
 
         systemd.services.bg0 = {
             description = "BG0 Local Background Remover Web App";
-            after = [ "network.target" ];
-            wantedBy = [ "multi-user.target" ];
+            
+            after = [
+                "network.target"
+            ];
+
+            wantedBy = [
+                "multi-user.target"
+            ];
 
             environment = {
                 NODE_ENV = "production";
@@ -48,7 +54,9 @@
                 Restart = "always";
                 RestartSec = "5s";
                 DynamicUser = true;
-                ReadOnlyPaths = [ "/var/lib/bg0" ];
+                ReadOnlyPaths = [
+                    "/var/lib/bg0"
+                ];
             };
         };
 

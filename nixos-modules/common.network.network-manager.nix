@@ -22,7 +22,10 @@
             enableIPv6 = false;
             #preferIPv4 = true; #not a valid option
 
-            nameservers = lib.mkDefault [ "1.1.1.1" "8.8.8.8" ];
+            nameservers = lib.mkDefault [
+                "1.1.1.1"
+                "8.8.8.8"
+            ];
         };
 
     };

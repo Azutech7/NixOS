@@ -23,7 +23,10 @@
     			};
 
                 dns = {
-                    bind_hosts = [ "100.118.213.98" "127.0.0.1" ]; # Bind to your Tailscale IP & localhost
+                    bind_hosts = [  # Bind to IN-NET Tailscale IP & localhost
+                        "100.118.213.98"
+                        "127.0.0.1"
+                    ];
                     port = 53;
 
                     # Forward allowed queries down to your local Unbound instance

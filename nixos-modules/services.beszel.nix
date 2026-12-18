@@ -10,7 +10,7 @@
 
     config = lib.mkIf config.modules.services.beszel.enable {
 
-        
+        # Canceled for the time being
 
     };
 }

@@ -14,11 +14,12 @@
 
         virtualisation.oci-containers.containers.aiostreams = {
             image = "ghcr.io/viren070/aiostreams:latest";
-
             autoStart = true;
-            ports = [ "127.0.0.1:3000:3000" ];
 
-            volumes = [ "/var/lib/aiostreams:/app/data" ];
+            ports = [
+                "127.0.0.1:3000:3000"
+            ];
+
             # Prepare Locally:
             # sudo mkdir -p /var/lib/aiostreams && sudo tee /var/lib/aiostreams/secret.env > /dev/null <<EOF
             # > SECRET_KEY=$(sudo cat /var/lib/aiostreams/secret.env | grep SECRET_KEY | cut -d'=' -f2)
@@ -32,8 +33,13 @@
                 PORT = "3000";
             };
 
+            environmentFiles = [
+                "/var/lib/aiostreams/secret.env"
+            ];
 
-            environmentFiles = [ "/var/lib/aiostreams/secret.env" ];
+            volumes = [
+                "/var/lib/aiostreams:/app/data"
+            ];
 
             extraOptions = [
                 "--memory=4g"

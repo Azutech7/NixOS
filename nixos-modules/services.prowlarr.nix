@@ -13,12 +13,17 @@
         virtualisation.oci-containers.containers.prowlarr = {
             image = "lscr.io/linuxserver/prowlarr:latest";
             autoStart = true;
-            ports = [ "127.0.0.1:9696:9696" ];
+
+            ports = [
+                "127.0.0.1:9696:9696"
+            ];
+
             environment = {
                 PUID = "1000";
                 PGID = "1000";
                 TZ = "America/Los_Angeles";
             };
+            
             volumes = [
                 "/var/lib/prowlarr/config:/config"
             ];

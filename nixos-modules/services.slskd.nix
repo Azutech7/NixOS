@@ -13,16 +13,22 @@
         virtualisation.oci-containers.containers.slskd = {
             image = "slskd/slskd:latest";
             autoStart = true;
+
             ports = [
                 "127.0.0.1:5030:5030"
                 "127.0.0.1:5031:5031"
                 "172.17.0.1:5030:5030" # Bridge for lidarr
             ];
-            environmentFiles = [ "/var/lib/slskd/secrets.env" ];
+
             environment = {
                 TZ = "America/Los_Angeles";
                 SLSKD_WEB_BIND_ADDRESS = "127.0.0.1";
             };
+
+            environmentFiles = [
+                "/var/lib/slskd/secrets.env"
+            ];
+
             volumes = [
                 "/var/lib/slskd:/app"
                 "/var/lib/media/downloads:/downloads"
@@ -38,7 +44,10 @@
         };
 
         systemd.timers.clean-slskd-downloads = {
-            wantedBy = [ "timers.target" ];
+            wantedBy = [
+                "timers.target"
+            ];
+
             timerConfig = {
                 OnCalendar = "daily";
                 Persistent = true;

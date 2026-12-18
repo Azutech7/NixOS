@@ -16,7 +16,9 @@
             image = "itzg/rcon:latest";
             autoStart = true;
 
-            extraOptions = [ "--network=host" ];
+            extraOptions = [
+                "--network=host"
+            ];
 
             environment = {
                 RWA_ADMIN = "TRUE";

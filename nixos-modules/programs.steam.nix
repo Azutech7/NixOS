@@ -16,7 +16,8 @@
             remotePlay.openFirewall = true;
             dedicatedServer.openFirewall = true;
 
-            gamescopeSession.enable = true;
+            # Prevents 'Steam' from appearing as a DE
+            gamescopeSession.enable = false;
 
             extraCompatPackages = with pkgs; [
                 proton-ge-bin

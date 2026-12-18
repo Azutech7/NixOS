@@ -18,6 +18,7 @@
         };
 
         services.caddy.virtualHosts = {
+
             "pdftools.azutech.cc".extraConfig = ''
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
@@ -38,6 +39,7 @@
                 try_files {path} /index.html
                 file_server
             '';
+            
         };
 
     };

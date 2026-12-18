@@ -76,7 +76,11 @@
     users.users.server-manager = {
         isNormalUser = true;
         group = "server-manager";
-        extraGroups = [ "wheel" "networkmanager" "docker" ];
+        extraGroups = [
+            "wheel"
+            "networkmanager"
+            "docker"
+        ];
     };
 
     users.groups.server-manager = {};

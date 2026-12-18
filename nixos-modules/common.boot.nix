@@ -13,7 +13,9 @@
         boot = {
             hardwareScan = true;
             kernelPackages = pkgs.linuxPackages_latest;
-            kernelModules = [ "kvm-intel" ];
+            kernelModules = [
+                "kvm-intel"
+            ];
             supportedFilesystems = lib.mkForce [ 
                 "btrfs"
                 "reiserfs"
@@ -64,7 +66,9 @@
                     "usbhid"
                 ];
 
-                kernelModules = [ "dm-snapshot" ];
+                kernelModules = [
+                    "dm-snapshot"
+                ];
             };
         };
 

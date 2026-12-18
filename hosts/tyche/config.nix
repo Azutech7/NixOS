@@ -15,7 +15,6 @@
             audio.pipewire.enable = true;
 
             boot.enable = true;
-            boot.plymouth.enable = true;
 
             extra-experimental-features.enable = true;
 
@@ -84,7 +83,10 @@
     users.users.azutech = {
         isNormalUser = true;
         group = "azutech";
-        extraGroups = [ "wheel" "networkmanager" ];
+        extraGroups = [
+            "wheel"
+            "networkmanager"
+        ];
     };
 
     users.groups.azutech = {};
