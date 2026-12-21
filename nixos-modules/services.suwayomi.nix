@@ -12,6 +12,7 @@
 
         services.suwayomi-server = {
             enable = true;
+            package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.suwayomi-server;
 
             openFirewall = false;
             dataDir = "/var/lib/suwayomi";
@@ -25,8 +26,7 @@
                     downloadAsCbz = true;
 
                     extensionRepos = [
-                        "https://raw.githubusercontent.com/keiyoushi/extensions/repo/index.min.json"
-                        "https://raw.githubusercontent.com/suwayomi/tachiyomi-extension/repo/index.min.json"
+                        "https://github.com/keiyoushi/extensions/raw/repo/index.pb"
                     ];
 
                     basicAuthEnabled = true;
