@@ -43,19 +43,19 @@
         };
 
         services = {
-            services.aiostreams.enable = true;
-            services.caddy.enable = true;
-            services.docker.enable = true;
-            services.feishin.enable = true;
-            services.glances.enable = true;
-            services.lidarr.enable = true;
-            services.mcserver.dashboard.enable = true;
-            services.mcserver.enable = true;
-            services.navidrome.enable = true;
-            services.pdftools.enable = true;
-            services.removebg.enable = true;
-            services.slskd.enable = true;
-            services.suwayomi.enable = true;
+            aiostreams.enable = true;
+            caddy.enable = true;
+            docker.enable = true;
+            feishin.enable = true;
+            glances.enable = true;
+            lidarr.enable = true;
+            mcserver.dashboard.enable = true;
+            mcserver.enable = true;
+            navidrome.enable = true;
+            pdftools.enable = true;
+            removebg.enable = true;
+            slskd.enable = true;
+            suwayomi.enable = true;
         };
     };
 
