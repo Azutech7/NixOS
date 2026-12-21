@@ -10,31 +10,28 @@
 
     config = lib.mkIf config.modules.services.suwayomi.enable {
 
-        services.suwayomi-server = {
-            enable = true;
-            package = inputs.nixpkgs-unstable.legacyPackages.${pkgs.system}.suwayomi-server;
+        virtualisation.oci-containers.containers.suwayomi = {
+            image = "ghcr.io/suwayomi/suwayomi-server:stable";
+            autoStart = true;
 
-            openFirewall = false;
-            dataDir = "/var/lib/suwayomi";
+            ports = [
+                "127.0.0.1:4567:4567"
+            ];
 
-            settings = {
+            environment = {
+                TZ = "America/Los_Angeles";
+                DOWNLOAD_AS_CBZ = "true";
 
-                server = {
-                    ip = "127.0.0.1";
-                    port = 4567;
+                AUTH_MODE = "ui_login"; # Supported Options: none, basic_auth, ui_login 
+                AUTH_USERNAME = "Azutech";
+                AUTH_PASSWORD_FILE = "/home/suwayomi/.local/share/Tachidesk/authpass.secret";
 
-                    downloadAsCbz = true;
-
-                    extensionRepos = [
-                        "https://github.com/keiyoushi/extensions/raw/repo/index.pb"
-                    ];
-
-                    basicAuthEnabled = true;
-                    basicAuthUsername = "Azutech";
-                    basicAuthPasswordFile = "/var/lib/suwayomi/authpass.secret";
-                };
-
+                EXTENSION_STORES = ''["https://github.com/keiyoushi/extensions/raw/repo/index.pb"]'';
             };
+
+            volumes = [
+                "/var/lib/suwayomi:/home/suwayomi/.local/share/Tachidesk"
+            ];
         };
 
         services.caddy.virtualHosts = {
