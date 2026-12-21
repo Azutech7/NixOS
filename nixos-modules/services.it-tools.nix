@@ -26,9 +26,9 @@
                     -Server
                 }
 
-                root * ${pkgs.it-tools}
+                root * ${pkgs.it-tools}/share/it-tools
                 try_files {path} /index.html
-                file_server
+                file_serve
             '';
 
         };
