@@ -27,6 +27,10 @@
             # > EOF
             # sudo chmod 755 /var/lib/aiostreams
             # sudo chmod 600 /var/lib/aiostreams/secret.env
+            #
+            # Update:
+            # sudo docker pull ghcr.io/viren070/aiostreams:latest
+            # sudo systemctl restart docker-aiostreams.service
 
             environment = {
                 HOST = "0.0.0.0";
