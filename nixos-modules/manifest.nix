@@ -78,5 +78,6 @@
         ./services.removebg.nix
         ./services.slskd.nix
         ./services.soularr.nix
+        ./services.suwayomi.nix
     ];
 }

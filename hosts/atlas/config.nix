@@ -55,6 +55,7 @@
             services.pdftools.enable = true;
             services.removebg.enable = true;
             services.slskd.enable = true;
+            services.suwayomi.enable = true;
         };
     };
 
