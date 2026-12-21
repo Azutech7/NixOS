@@ -22,7 +22,7 @@
                 TZ = "America/Los_Angeles";
                 DOWNLOAD_AS_CBZ = "true";
 
-                AUTH_MODE = "ui_login"; # Supported Options: none, basic_auth, ui_login 
+                AUTH_MODE = "basic_auth"; # Supported Options: none, basic_auth, ui_login 
                 AUTH_USERNAME = "Azutech";
                 AUTH_PASSWORD_FILE = "/home/suwayomi/.local/share/Tachidesk/authpass.secret";
 
