@@ -44,10 +44,7 @@
         };
 
         systemd.timers.clean-slskd-downloads = {
-            wantedBy = [
-                "timers.target"
-            ];
-
+            wantedBy = [ "timers.target" ];
             timerConfig = {
                 OnCalendar = "daily";
                 Persistent = true;
