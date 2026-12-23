@@ -27,6 +27,9 @@
                 AUTH_PASSWORD_FILE = "/home/suwayomi/.local/share/Tachidesk/authpass.secret";
 
                 EXTENSION_STORES = ''["https://github.com/keiyoushi/extensions/raw/repo/index.pb"]'';
+
+                FLARESOLVERR_ENABLED = "true";
+                FLARESOLVERR_URL = "http://172.17.0.1:8191";
             };
 
             volumes = [

@@ -47,6 +47,7 @@
             caddy.enable = true;
             docker.enable = true;
             feishin.enable = true;
+            flaresolverr.enable = true;
             glances.enable = true;
             lidarr.enable = true;
             mcserver.dashboard.enable = true;
