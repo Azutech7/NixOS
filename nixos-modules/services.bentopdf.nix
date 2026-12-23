@@ -4,11 +4,11 @@
 { inputs, config, lib, pkgs, ... }: 
 
 {
-    options.modules.services.pdftools = {
-        enable = lib.mkEnableOption "services.pdftools";
+    options.modules.services.bentopdf = {
+        enable = lib.mkEnableOption "services.bentopdf";
     };
 
-    config = lib.mkIf config.modules.services.pdftools.enable {
+    config = lib.mkIf config.modules.services.bentopdf.enable {
 
         services.bentopdf = {
             enable = true;
@@ -19,7 +19,7 @@
 
         services.caddy.virtualHosts = {
 
-            "pdftools.azutech.cc".extraConfig = ''
+            "bentopdf.azutech.cc".extraConfig = ''
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }

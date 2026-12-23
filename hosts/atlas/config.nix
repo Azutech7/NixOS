@@ -44,19 +44,22 @@
 
         services = {
             aiostreams.enable = true;
+            bentopdf.enable = true;
             caddy.enable = true;
+            cyberchef.enable = true;
             docker.enable = true;
             feishin.enable = true;
             flaresolverr.enable = true;
             glances.enable = true;
+            it-tools.enable = true;
             lidarr.enable = true;
             mcserver.dashboard.enable = true;
             mcserver.enable = true;
             navidrome.enable = true;
-            pdftools.enable = true;
             removebg.enable = true;
             slskd.enable = true;
             suwayomi.enable = true;
+            vert.enable = true;
         };
     };
 
