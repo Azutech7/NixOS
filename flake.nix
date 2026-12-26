@@ -29,9 +29,10 @@
 
         # Modules
         hyprland.url = "github:hyprwm/Hyprland";
-        umbriel.url = "github:noctalia-dev/umbriel";
         noctalia.url = "github:noctalia-dev/noctalia";
         noctalia-greeter.url = "github:noctalia-dev/noctalia-greeter";
+        umbriel.url = "github:noctalia-dev/umbriel";
+        luciole.url = "github:noctalia-dev/luciole";
         nvf.url = "github:notashelf/nvf";
         nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
         nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";

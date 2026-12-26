@@ -24,6 +24,7 @@
             noctalia.umbriel-support.enable = true;
             noctalia.theme-support.enable = true;
             umbriel.enable = true;
+            luciole.enable = true;
         };
 
         programs = {

@@ -8,6 +8,7 @@
         # Flake
         inputs.noctalia.homeModules.default
         inputs.umbriel.homeModules.default
+        inputs.luciole.homeModules.default
         inputs.nvf.homeModules.default
         inputs.nix-flatpak.homeManagerModules.nix-flatpak
 
@@ -16,6 +17,7 @@
         ./btop.nix
         ./cava.nix
         ./environment.cosmic.nix
+        ./environment.luciole.nix
         ./environment.noctalia.nix
         ./environment.umbriel.nix
         ./environment.wayland.nix

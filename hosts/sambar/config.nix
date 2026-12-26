@@ -57,6 +57,9 @@
             enable = true;
             make-default = true;
         };
+        environment.luciole = {
+            enable = true;
+        };
 
         programs.firefox.enable = true;
         programs.flatpak.enable = true;

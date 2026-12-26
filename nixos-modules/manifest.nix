@@ -9,6 +9,7 @@
         inputs.noctalia.nixosModules.default
         inputs.noctalia-greeter.nixosModules.default
         inputs.umbriel.nixosModules.default
+        inputs.luciole.nixosModules.default
         inputs.nvf.nixosModules.default
         inputs.nix-flatpak.nixosModules.nix-flatpak
 
@@ -51,6 +52,7 @@
         ./common.storage.space-optimizations.nix
         ./environment.cosmic.nix
         ./environment.hyprland.nix
+        ./environment.luciole.nix
         ./environment.ly.nix
         ./environment.nix
         ./environment.noctalia.nix
