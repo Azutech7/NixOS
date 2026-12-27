@@ -1,0 +1,56 @@
+# Copyright (C) 2026 Mason Heuberger (Azutech)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, config, lib, pkgs, ... }: 
+
+{
+    options.modules.services.searxng = {
+        enable = lib.mkEnableOption "services.searxng";
+    };
+
+    config = lib.mkIf config.modules.services.searxng.enable {
+
+        servuces.searx = {
+            enable = true;
+            package = pkgs.searxng;
+
+            redisCreateLocally = true;
+            environmentFile = "/etc/searxng/searxng.env";
+
+            settings = {
+                server = {
+                    bind_address = "127.0.0.1";
+                    port = 8888;
+                    base_url = "https://search.azutech.cc/";
+                    limiter = false; # Because private only
+                };
+
+                outgoing = {
+                    request_timeout = 6.0;
+                    pool_connections = 100;
+                    pool_maxsize = 20;
+                };
+
+                ui = {
+                    static_use_hash = true;
+                };
+
+                search = {
+                    formats = [ "html" "json" "rss" ];
+                };
+            };
+        };
+
+        services.caddy.virtualHosts = {
+
+            "search.azutech.cc".extraConfig = ''
+                tls {
+                    dns cloudflare {$CLOUDFLARE_API_TOKEN}
+                }
+                reverse_proxy http://127.0.0.1:8888
+            '';
+
+        };
+
+    };
+}

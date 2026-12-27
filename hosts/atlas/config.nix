@@ -57,6 +57,7 @@
             mcserver.enable = true;
             navidrome.enable = true;
             removebg.enable = true;
+            searxng.enable = true;
             slskd.enable = true;
             suwayomi.enable = true;
             vert.enable = true;

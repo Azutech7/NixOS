@@ -31,3 +31,4 @@
 - [ ] Host IT-Tools (and/or CyberChef)
 - [x] Host a PDF web tool (Bento PDF) cause Adobe logins are slow
 - [x] Host a replacement for remove.bg (bg0) since they sold out to Canva
+- [x?] Host private SearXNG (services.searx) search engine

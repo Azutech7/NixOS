@@ -80,6 +80,7 @@
         ./services.prowlarr.nix
         ./services.rdt-client.nix
         ./services.removebg.nix
+        ./services.searxng.nix
         ./services.slskd.nix
         ./services.soularr.nix
         ./services.suwayomi.nix
