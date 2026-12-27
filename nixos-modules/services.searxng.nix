@@ -32,6 +32,11 @@
                 };
 
                 ui = {
+                    default_theme = "simple";
+                    theme_args.simple_style = "dark"; # Options: "auto", "light", "dark", "black"
+                    center_alignment = true;
+                    infinite_scroll = true;
+                    query_in_title = true;
                     static_use_hash = true;
                 };
 
