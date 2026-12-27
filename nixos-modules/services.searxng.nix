@@ -10,7 +10,7 @@
 
     config = lib.mkIf config.modules.services.searxng.enable {
 
-        servuces.searx = {
+        services.searx = {
             enable = true;
             package = pkgs.searxng;
 
