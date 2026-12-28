@@ -19,7 +19,7 @@
 
             settings = {
                 server = {
-                    bind_address = "127.0.0.1";
+                    bind_address = "172.17.0.1";
                     port = 8888;
                     base_url = "https://search.azutech.cc/";
                     limiter = false; # Because private only
@@ -52,7 +52,7 @@
                 tls {
                     dns cloudflare {$CLOUDFLARE_API_TOKEN}
                 }
-                reverse_proxy http://127.0.0.1:8888
+                reverse_proxy http://172.17.0.1:8888
             '';
 
         };

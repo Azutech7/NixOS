@@ -84,6 +84,7 @@
         ./services.slskd.nix
         ./services.soularr.nix
         ./services.suwayomi.nix
+        ./services.vane.nix
         ./services.vert.nix
     ];
 }

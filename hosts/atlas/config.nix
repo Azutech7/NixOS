@@ -60,6 +60,7 @@
             searxng.enable = true;
             slskd.enable = true;
             suwayomi.enable = true;
+            vane.enable = true;
             vert.enable = true;
         };
     };
