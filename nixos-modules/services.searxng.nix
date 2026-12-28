@@ -43,6 +43,13 @@
                 search = {
                     formats = [ "html" "json" "rss" ];
                 };
+
+                engines = [
+                    {
+                        name = "wolframalpha";
+                        disabled = false;
+                    }
+                ];
             };
         };
 
