@@ -6,7 +6,7 @@
 {
     imports = [
         # Flake
-        sops-nix.nixosModules.sops
+        inputs.sops-nix.nixosModules.sops
         inputs.noctalia.nixosModules.default
         inputs.noctalia-greeter.nixosModules.default
         inputs.umbriel.nixosModules.default

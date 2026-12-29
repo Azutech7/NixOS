@@ -6,7 +6,7 @@
 {
     imports = [
         # Flake
-        sops-nix.homeManagerModules.sops
+        inputs.sops-nix.homeManagerModules.sops
         inputs.noctalia.homeModules.default
         inputs.umbriel.homeModules.default
         inputs.luciole.homeModules.default
