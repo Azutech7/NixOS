@@ -27,6 +27,10 @@
         home-manager.url = "github:nix-community/home-manager";
         home-manager.inputs.nixpkgs.follows = "nixpkgs";
 
+        # Sops-Nix
+        sops-nix.url = "github:Mic92/sops-nix";
+        sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+
         # Modules
         hyprland.url = "github:hyprwm/Hyprland";
         noctalia.url = "github:noctalia-dev/noctalia";

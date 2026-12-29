@@ -6,6 +6,7 @@
 {
     imports = [
         # Flake
+        sops-nix.homeManagerModules.sops
         inputs.noctalia.homeModules.default
         inputs.umbriel.homeModules.default
         inputs.luciole.homeModules.default
@@ -48,6 +49,7 @@
         ./programs.vlc.nix
         ./programs.vscodium.nix
         ./programs.zoom.nix
+        ./sops.nix
         ./spotify-player.nix
         ./theme.nix
         ./vesktop.nix

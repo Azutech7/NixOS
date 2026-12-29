@@ -79,7 +79,7 @@
         tree
         parted
         unrar
-        mate.engrampa
+        engrampa
     ];
 
     users.users.azutech = {

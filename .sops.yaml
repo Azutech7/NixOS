@@ -1,0 +1,44 @@
+# Copyright (C) 2026 Mason Heuberger (Azutech)
+# SPDX-License-Identifier: AGPL-3.0-or-later
+
+keys:
+  # Host keys
+  - &host_atlas age1vpafweww39ea3jaywel00w907pmcqtcjk46urt38l90g837quc6qa589at
+  - &host_sambar age1rj7w3vzr07zgzu2trf8jpfnaqu5j3a9c7nll9dvx9wadsw00f4lqjce6gh
+  - &host_tyche age1TYCHE_HOST_KEY
+
+  # User 'azutech' keys
+  - &user_azutech_sambar age1hcuy6hey5q5mecz4hljax9986fu54vttjsqmg5z9wsm99zxvhapsckrhgw
+  - &user_azutech_tyche age1AZUTECH_TYCHE_USER_KEY
+
+  # User 'server-manager' keys
+  - &user_server-manager_atlas age14nqa4w8wrc5tkt6mphtlaw6ltrudfpjvvtkex2yhxzzhmerz5atqs5xx0t
+
+creation_rules:
+  # Hosts
+  - path_regex: ^hosts/atlas/secrets\.yaml$
+    key_groups:
+      - age:
+          - *host_atlas
+
+  - path_regex: ^hosts/sambar/secrets\.yaml$
+    key_groups:
+      - age:
+          - *host_sambar
+
+  - path_regex: ^hosts/tyche/secrets\.yaml$
+    key_groups:
+      - age:
+          - *host_tyche
+
+  # Users
+  - path_regex: ^users/azutech/secrets\.yaml$
+    key_groups:
+      - age:
+          - *user_azutech_sambar
+          - *user_azutech_tyche
+
+  - path_regex: ^users/server-manager/secrets\.yaml$
+    key_groups:
+      - age:
+          - *user_server-manager_atlas

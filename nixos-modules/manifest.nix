@@ -6,6 +6,7 @@
 {
     imports = [
         # Flake
+        sops-nix.nixosModules.sops
         inputs.noctalia.nixosModules.default
         inputs.noctalia-greeter.nixosModules.default
         inputs.umbriel.nixosModules.default
@@ -48,6 +49,7 @@
         ./common.security.network.tailscale.nix
         ./common.security.network.unbound.nix
         ./common.security.pam.nix
+        ./common.security.sops.nix
         ./common.storage.btrfs.auto-scrub.nix
         ./common.storage.space-optimizations.nix
         ./environment.cosmic.nix
