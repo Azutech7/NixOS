@@ -25,6 +25,7 @@
                     echo "Error: do not run as root" >&2
                     exit 1
                 fi
+                export EDITOR="${pkgs.micro}/bin/micro"
                 export SOPS_AGE_SSH_PRIVATE_KEY_FILE="${config.home.homeDirectory}/.ssh/id_ed25519"
                 exec ${pkgs.sops}/bin/sops "''${1:-users/${config.home.username}/secrets.yaml}"
             '')

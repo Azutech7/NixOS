@@ -25,6 +25,7 @@
                     echo "Error: run with sudo" >&2
                     exit 1
                 fi
+                export EDITOR="${pkgs.micro}/bin/micro"
                 export SOPS_AGE_SSH_PRIVATE_KEY_FILE=/etc/ssh/ssh_host_ed25519_key
                 exec ${pkgs.sops}/bin/sops "''${1:-hosts/${config.networking.hostName}/secrets.yaml}"
             '')
