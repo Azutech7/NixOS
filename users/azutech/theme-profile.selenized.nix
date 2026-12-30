@@ -43,8 +43,14 @@
 		};
 
 		image = {
-			wallpaper = ./wallpaper.png;
-			fetch-icon = ./fetch-icon.png;
+			wallpaper = pkgs.fetchurl {
+				url = "https://cdna.artstation.com/p/assets/images/images/028/138/058/large/z-w-gu-bandageb5f.jpg?1593594749";
+                sha256 = "1i6cn111508f16nf9m7z86g38jg5x5ff2z1vawdly0mmihqdbl60";
+			};
+			fetch-icon = pkgs.fetchurl {
+                url = "https://static.zerochan.net/Joumae.Saori.1024.3758057.webp";
+                sha256 = "10sppxqrpyh85dwl1q4lnkm8dkm9mmp6c6nqwgm6r9j6hi66wn6h";
+            };
 		};
 
 		font = {
