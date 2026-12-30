@@ -9,11 +9,12 @@ authors:
 repository-code: "https://github.com/Azutech7/NixOS"
 license: "AGPL-3.0-or-later"
 keywords:
-  - nixos
+  - dotfiles
+  - home-manager
   - nix
   - nix-flakes
-  - dotfiles
-  - linux-rice
+  - nixos
+  - rice
 references:
   - type: software
     title: "NixOS / Nixpkgs"
