@@ -23,7 +23,7 @@
 - [ ] Make Noctalia use the local weather
 - [ ] Have a home-level graphics module for referencing dependencies <- I think there is like osConfig or smth for this
 - [x] Noctalia greeter instead of Cosmic
-- [ ] sops-nix secrets management
+- [?] sops-nix secrets management
 - [ ] Use 'let' shortcuts -> 'let cfg = ... in {...}'
 - [ ] Add Matrix (client) home module
 - [ ] Set up Matrix server cause why not

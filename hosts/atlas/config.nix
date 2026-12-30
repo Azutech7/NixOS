@@ -37,6 +37,7 @@
             security.network.tailscale.host = true;
             security.network.unbound.enable = true;
             security.pam.enable = true;
+            security.sops.enable = true;
 
             storage.btrfs.auto-scrub.enable = true;
             storage.space-optimizations.enable = true;

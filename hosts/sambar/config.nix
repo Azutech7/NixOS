@@ -44,6 +44,7 @@
             security.network.firewall.enable = true;
             security.network.tailscale.enable = true;
             security.pam.enable = true;
+            security.sops.enable = true;
 
             storage.btrfs.auto-scrub.enable = true;
             storage.space-optimizations.enable = true;

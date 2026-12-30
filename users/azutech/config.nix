@@ -16,6 +16,7 @@
         fastfetch.enable = true;
         kitty.enable = true;
         micro.enable = true;
+        sops.enable = true;
         theme.enable = true;
         wayland-clipboard.enable = true;
 
