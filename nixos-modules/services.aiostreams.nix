@@ -35,10 +35,13 @@
             environment = {
                 HOST = "0.0.0.0";
                 PORT = "3000";
+
+                BASE_URL = "https://aiostreams.azutech.cc";
+                JELLYFIN_ENABLED = "true";
             };
 
             environmentFiles = [
-                "/var/lib/aiostreams/secret.env"
+                config.sops.templates."services/aiostreams/secrets.env".path
             ];
 
             volumes = [
@@ -79,6 +82,21 @@
 
         };
 
+        sops = {
+            secrets = {
+                "services/aiostreams/SECRET_KEY" = {};
+                "services/aiostreams/AIOSTREAMS_AUTH" = {};
+            };
+
+            templates."services/aiostreams/secrets.env" = {
+                content = ''
+                    SECRET_KEY=${config.sops.placeholder."services/aiostreams/SECRET_KEY"}
+                    AIOSTREAMS_AUTH=${config.sops.placeholder."services/aiostreams/AIOSTREAMS_AUTH"}
+                '';
+
+                restartUnits = [ "docker-aiostreams.service" ];
+            };
+        };
 
     };
 }

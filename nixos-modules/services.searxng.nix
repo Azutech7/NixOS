@@ -15,7 +15,7 @@
             package = pkgs.searxng;
 
             redisCreateLocally = true;
-            environmentFile = "/etc/searxng/searxng.env";
+            environmentFile = config.sops.templates."services/searxng/secrets.env".path;
 
             settings = {
                 server = {
@@ -62,6 +62,20 @@
                 reverse_proxy http://172.17.0.1:8888
             '';
 
+        };
+
+        sops = {
+            secrets = {
+                "services/searxng/SEARXNG_SECRET" = {};
+            };
+
+            templates."services/searxng/secrets.env" = {
+                content = ''
+                    SEARXNG_SECRET=${config.sops.placeholder."services/searxng/SEARXNG_SECRET"}
+                '';
+
+                restartUnits = [ "searxng.service" ];
+            };
         };
 
     };

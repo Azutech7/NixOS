@@ -26,7 +26,7 @@
             };
 
             environmentFiles = [
-                "/var/lib/slskd/secrets.env"
+                config.sops.templates."services/slskd/secrets.env".path
             ];
 
             volumes = [
@@ -60,6 +60,24 @@
                 reverse_proxy http://127.0.0.1:5030
             '';
 
+        };
+
+        sops = {
+            secrets = {
+                "services/slskd/SLSKD_SLSK_USERNAME" = {};
+                "services/slskd/SLSKD_SLSK_PASSWORD" = {};
+                "services/slskd/SLSKD_API_KEY" = {};
+            };
+
+            templates."services/slskd/secrets.env" = {
+                content = ''
+                    SEARXNG_SECRET=${config.sops.placeholder."services/slskd/SLSKD_SLSK_USERNAME"}
+                    SLSKD_SLSK_PASSWORD=${config.sops.placeholder."services/slskd/SLSKD_SLSK_PASSWORD"}
+                    SLSKD_API_KEY=${config.sops.placeholder."services/slskd/SLSKD_API_KEY"}
+                '';
+
+                restartUnits = [ "docker-slskd.service" ];
+            };
         };
 
     };

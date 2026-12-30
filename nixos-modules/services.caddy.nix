@@ -20,19 +20,25 @@
                 hash = "sha256-rpvV/CHi6aqTqJbMtoSDuOUIENkhOdXwbOiXtOkJEmw=";
             };
 
-            environmentFile = config.sops.templates."services/caddy.env".path;
+            environmentFile = config.sops.templates."services/caddy/secrets.env".path;
 
             logFormat = ''
                 level INFO
             '';
         };
 
-        sops.secrets."services/caddy/cloudflare_api" = {};
-        sops.templates."services/caddy.env" = {
-            content = ''
-                CLOUDFLARE_API_TOKEN=${config.sops.placeholder."services/caddy/cloudflare_api"}
-            '';
-            restartUnits = [ "caddy.service" ];
+        sops = {
+            secrets = {
+                "services/caddy/CLOUDFLARE_API_TOKEN" = {};
+            };
+
+            templates."services/caddy/secrets.env" = {
+                content = ''
+                    CLOUDFLARE_API_TOKEN=${config.sops.placeholder."services/caddy/CLOUDFLARE_API_TOKEN"}
+                '';
+
+                restartUnits = [ "caddy.service" ];
+            };
         };
 
     };

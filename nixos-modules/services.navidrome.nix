@@ -30,7 +30,7 @@
             ];
             
             environmentFiles = [
-                "/var/lib/navidrome/secrets.env"
+                config.sops.templates."services/navidrome/secrets.env".path
             ];
         };
 
@@ -43,6 +43,22 @@
                 reverse_proxy http://127.0.0.1:4533
             '';
 
+        };
+
+        sops = {
+            secrets = {
+                "services/navidrome/ND_LASTFM_APIKEY" = {};
+                "services/navidrome/ND_LASTFM_SECRET" = {};
+            };
+
+            templates."services/navidrome/secrets.env" = {
+                content = ''
+                    ND_LASTFM_APIKEY=${config.sops.placeholder."services/navidrome/ND_LASTFM_APIKEY"}
+                    ND_LASTFM_SECRET=${config.sops.placeholder."services/navidrome/ND_LASTFM_SECRET"}
+                '';
+
+                restartUnits = [ "docker-navidrome.service" ];
+            };
         };
 
     };
