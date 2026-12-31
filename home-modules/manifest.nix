@@ -45,6 +45,7 @@
         ./programs.kicad.nix
         ./programs.krita.nix
         ./programs.libreoffice.nix
+        ./programs.notion.nix
         ./programs.nvf.nix
         ./programs.prism-launcher.nix
         ./programs.vlc.nix

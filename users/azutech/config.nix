@@ -42,6 +42,7 @@
             kicad.enable = true;
             krita.enable = true;
             libreoffice.enable = true;
+            notion.enable = true;
             nvf.enable = true;
             prism-launcher.enable = true;
             vlc.enable = true;
