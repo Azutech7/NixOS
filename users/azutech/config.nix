@@ -50,8 +50,8 @@
     };
 
     home.packages = with pkgs; [
-        grim
-        slurp
+        bitwarden-desktop
+        bitwarden-cli
     ];
 
     programs.git.enable = true;
