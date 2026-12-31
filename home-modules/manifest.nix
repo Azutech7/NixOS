@@ -32,6 +32,7 @@
         ./kitty.nix
         ./mako.nix
         ./micro.nix
+        ./programs.bitwarden.nix
         ./programs.discord.nix
         ./programs.feishin.nix
         ./programs.flatpak.nix

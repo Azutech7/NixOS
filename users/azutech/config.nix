@@ -29,6 +29,7 @@
         };
 
         programs = {
+            bitwarden.enable = true;
             discord.enable = true;
             feishin.enable = true;
             flatpak.enable = true;
@@ -50,8 +51,7 @@
     };
 
     home.packages = with pkgs; [
-        bitwarden-desktop
-        bitwarden-cli
+        # Empty, for now
     ];
 
     programs.git.enable = true;
