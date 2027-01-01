@@ -1,25 +1,26 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-{ inputs, config, lib, pkgs, ... }: 
-
 {
-    options.modules.common.input.via = {
-        enable = lib.mkEnableOption "common.input.via";
-    };
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options.modules.common.input.via = {
+    enable = lib.mkEnableOption "common.input.via";
+  };
 
-    config = lib.mkIf config.modules.common.input.via.enable {
-        
-        hardware.keyboard.qmk.enable = true;
+  config = lib.mkIf config.modules.common.input.via.enable {
+    hardware.keyboard.qmk.enable = true;
 
-        environment.systemPackages = with pkgs; [
-            via
-        ];
+    environment.systemPackages = with pkgs; [
+      via
+    ];
 
-        services.udev.packages = with pkgs; [
-            via
-            qmk-udev-rules
-        ];
-
-    };
+    services.udev.packages = with pkgs; [
+      via
+      qmk-udev-rules
+    ];
+  };
 }

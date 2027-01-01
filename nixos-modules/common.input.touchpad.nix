@@ -1,16 +1,17 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-{ inputs, config, lib, pkgs, ... }: 
-
 {
-    options.modules.common.input.touchpad = {
-        enable = lib.mkEnableOption "common.input.touchpad";
-    };
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options.modules.common.input.touchpad = {
+    enable = lib.mkEnableOption "common.input.touchpad";
+  };
 
-    config = lib.mkIf config.modules.common.input.touchpad.enable {
-        
-        services.libinput.enable = true;
-
-    };
+  config = lib.mkIf config.modules.common.input.touchpad.enable {
+    services.libinput.enable = true;
+  };
 }

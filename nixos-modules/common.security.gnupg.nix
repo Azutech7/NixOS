@@ -1,19 +1,20 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-{ inputs, config, lib, pkgs, ... }: 
-
 {
-	options.modules.common.security.gnupg = {
-        enable = lib.mkEnableOption "common.security.gnupg";
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options.modules.common.security.gnupg = {
+    enable = lib.mkEnableOption "common.security.gnupg";
+  };
+
+  config = lib.mkIf config.modules.common.security.gnupg.enable {
+    programs.gnupg.agent = {
+      enable = true;
+      enableSSHSupport = true;
     };
-
-	config = lib.mkIf config.modules.common.security.gnupg.enable {
-
-        programs.gnupg.agent = {
-            enable = true;
-            enableSSHSupport = true;
-        };
-
-    };
+  };
 }

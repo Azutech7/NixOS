@@ -1,26 +1,27 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
-
-{ inputs, config, lib, pkgs, ... }: 
-
 {
-    options.modules.common.laptop.battery-optimizations = {
-        enable = lib.mkEnableOption "common.laptop.battery-optimizations";
+  inputs,
+  config,
+  lib,
+  pkgs,
+  ...
+}: {
+  options.modules.common.laptop.battery-optimizations = {
+    enable = lib.mkEnableOption "common.laptop.battery-optimizations";
+  };
+
+  config = lib.mkIf config.modules.common.laptop.battery-optimizations.enable {
+    powerManagement.enable = true;
+    services.thermald.enable = true;
+
+    services.tlp = {
+      enable = true;
+      pd.enable = true;
     };
 
-    config = lib.mkIf config.modules.common.laptop.battery-optimizations.enable {
+    services.power-profiles-daemon.enable = false;
 
-        powerManagement.enable = true;
-        services.thermald.enable = true;
-        
-        services.tlp = {
-            enable = true;
-            pd.enable = true;
-        };
-
-        services.power-profiles-daemon.enable = false;
-
-        services.upower.enable = true;
-
-    };
+    services.upower.enable = true;
+  };
 }
