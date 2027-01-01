@@ -10,11 +10,11 @@
 
 	config = lib.mkIf config.modules.common.security.sops.enable {
 
-        warnings = lib.optional (!builtins.pathExists ../../../hosts/${config.networking.hostName}/secrets.yaml) 
+        warnings = lib.optional (!builtins.pathExists ../hosts/${config.networking.hostName}/secrets.yaml) 
             "Missing hosts/${config.networking.hostName}/secrets.yaml — skipping host sops-nix setup (create it with `sudo sops-edit-host` and run `git add`).";
 
-        sops = lib.mkIf (builtins.pathExists ../../../hosts/${config.networking.hostName}/secrets.yaml) {
-            defaultSopsFile = ../../../hosts/${config.networking.hostName}/secrets.yaml;
+        sops = lib.mkIf (builtins.pathExists ../hosts/${config.networking.hostName}/secrets.yaml) {
+            defaultSopsFile = ../hosts/${config.networking.hostName}/secrets.yaml;
             defaultSopsFormat = "yaml";
             age.sshKeyPaths = [ "/etc/ssh/ssh_host_ed25519_key" ];
         };
