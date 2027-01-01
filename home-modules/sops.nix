@@ -10,11 +10,11 @@
 
 	config = lib.mkIf config.modules.sops.enable {
 
-        warnings = lib.optional (!builtins.pathExists ../../../users/${config.home.username}/secrets.yaml) 
+        warnings = lib.optional (!builtins.pathExists ../users/${config.home.username}/secrets.yaml) 
             "Missing users/${config.home.username}/secrets.yaml — skipping user sops-nix setup (create it with `sops-edit-user` and run `git add`).";
 
-        sops = lib.mkIf (builtins.pathExists ../../../users/${config.home.username}/secrets.yaml) {
-            defaultSopsFile = ../../../users/${config.home.username}/secrets.yaml;
+        sops = lib.mkIf (builtins.pathExists ../users/${config.home.username}/secrets.yaml) {
+            defaultSopsFile = ../users/${config.home.username}/secrets.yaml;
             defaultSopsFormat = "yaml";
             age.sshKeyPaths = [ "${config.home.homeDirectory}/.ssh/id_ed25519" ];
         };
