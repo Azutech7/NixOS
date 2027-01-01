@@ -24,12 +24,22 @@
         nixpkgs.url = "github:NixOS/nixpkgs/nixos-unstable";
 
         # Home Manager
-        home-manager.url = "github:nix-community/home-manager";
-        home-manager.inputs.nixpkgs.follows = "nixpkgs";
+        home-manager = {
+            url = "github:nix-community/home-manager";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
 
         # Sops-Nix
-        sops-nix.url = "github:Mic92/sops-nix";
-        sops-nix.inputs.nixpkgs.follows = "nixpkgs";
+        sops-nix = {
+            url = "github:Mic92/sops-nix";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
+
+        # Git-Hooks <- For future
+        # git-hooks = {
+        #     url = "github:cachix/git-hooks.nix";
+        #     inputs.nixpkgs.follows = "nixpkgs";
+        # };
 
         # Modules
         hyprland.url = "github:hyprwm/Hyprland";
@@ -39,11 +49,17 @@
         luciole.url = "github:noctalia-dev/luciole";
         nvf.url = "github:notashelf/nvf";
         nix-flatpak.url = "github:gmodena/nix-flatpak/?ref=latest";
-        nix-vscode-extensions.url = "github:nix-community/nix-vscode-extensions";
-        nix-vscode-extensions.inputs.nixpkgs.follows = "nixpkgs";
+        nix-vscode-extensions = {
+            url = "github:nix-community/nix-vscode-extensions";
+            inputs.nixpkgs.follows = "nixpkgs";
+        };
     };
 
     outputs = { self, nixpkgs, home-manager, ... }@inputs: {
+
+        formatter = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
+            system: nixpkgs.legacyPackages.${system}.alejandra
+        );
 
         #####################
         #### HOSTS BEGIN ####
