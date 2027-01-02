@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Mason Heuberger (Azutech)
+# Copyright (C) 2027 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
 {
   description = "Azutech NixOS Rice";
@@ -61,8 +61,21 @@
     ...
   } @ inputs: {
     formatter = nixpkgs.lib.genAttrs nixpkgs.lib.systems.flakeExposed (
-      system: nixpkgs.legacyPackages.${system}.alejandra
-    );
+        system: let
+            pkgs = nixpkgs.legacyPackages.${system};
+        in
+            pkgs.writeShellApplication {
+                name = "alejandra";
+                runtimeInputs = [pkgs.alejandra];
+                text = ''
+                    cfg="''${ALEJANDRA_CONFIG:-./alejandra.toml}"
+                    if [ -f "$cfg" ]; then
+                    exec alejandra --config "$cfg" "$@"
+                    fi
+                    exec alejandra "$@"
+                '';
+            }
+        );
 
     #####################
     #### HOSTS BEGIN ####
