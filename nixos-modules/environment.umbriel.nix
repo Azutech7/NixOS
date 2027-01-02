@@ -1,27 +1,24 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, config, lib, pkgs, ... }: 
+
 {
-  inputs,
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  options.modules.environment.umbriel = {
-    enable = lib.mkEnableOption "environment.umbriel";
+    options.modules.environment.umbriel = {
+        enable = lib.mkEnableOption "environment.umbriel";
 
-    make-default = lib.mkEnableOption "environment.umbriel.make-default";
-  };
+        make-default = lib.mkEnableOption "environment.umbriel.make-default";
+    };
 
-  config = lib.mkIf config.modules.environment.umbriel.enable (
-    lib.mkMerge [
-      {
-        programs.umbriel.enable = true;
-      }
+    config = lib.mkIf config.modules.environment.umbriel.enable (
+        lib.mkMerge [
+            {
+                programs.umbriel.enable = true;
+            }
 
-      (lib.mkIf config.modules.environment.umbriel.make-default {
-        services.displayManager.defaultSession = "umbriel";
-      })
-    ]
-  );
+            (lib.mkIf config.modules.environment.umbriel.make-default {
+                services.displayManager.defaultSession = "umbriel";
+            })
+        ]
+    );
 }

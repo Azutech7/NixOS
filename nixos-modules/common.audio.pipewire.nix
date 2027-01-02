@@ -1,46 +1,47 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, config, lib, pkgs, ... }: 
+
 {
-  inputs,
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  options.modules.common.audio.pipewire = {
-    enable = lib.mkEnableOption "common.audio.pipewire";
+    options.modules.common.audio.pipewire = {
+        enable = lib.mkEnableOption "common.audio.pipewire";
 
-    anti-stutter.enable = lib.mkEnableOption "common.audio.pipewire.anti-stutter";
-  };
+        anti-stutter.enable = lib.mkEnableOption "common.audio.pipewire.anti-stutter";
+    };
 
-  config = lib.mkIf config.modules.common.audio.pipewire.enable (
-    lib.mkMerge [
-      {
-        services.pipewire = {
-          enable = true;
-          alsa.enable = true;
-          alsa.support32Bit = true;
-          pulse.enable = true;
-        };
+    config = lib.mkIf config.modules.common.audio.pipewire.enable (
 
-        environment.systemPackages = with pkgs; [
-          wiremix
-          pipewire.jack
-        ];
-      }
+        lib.mkMerge [
 
-      (lib.mkIf config.modules.common.audio.pipewire.anti-stutter.enable {
-        services.pipewire.extraConfig.pipewire."92-low-latency" = {
-          "context.properties" = {
-            "default.clock.rate" = 48000;
-            "default.clock.quantum" = 1024; # Prevents micro-stutters
-            "default.clock.min-quantum" = 512; # Sets the safety floor
-            "default.clock.max-quantum" = 2048;
-          };
-        };
+            {
+                services.pipewire = {
+                    enable = true;
+                    alsa.enable = true;
+                    alsa.support32Bit = true;
+                    pulse.enable = true;
+                };
 
-        security.rtkit.enable = true;
-      })
-    ]
-  );
+                environment.systemPackages = with pkgs; [
+                    wiremix
+                    pipewire.jack
+                ];
+            }
+
+            (lib.mkIf config.modules.common.audio.pipewire.anti-stutter.enable {
+                services.pipewire.extraConfig.pipewire."92-low-latency" = {
+                    "context.properties" = {
+                        "default.clock.rate" = 48000;
+                        "default.clock.quantum" = 1024;       # Prevents micro-stutters
+                        "default.clock.min-quantum" = 512;    # Sets the safety floor
+                        "default.clock.max-quantum" = 2048;
+                    };
+                };
+
+                security.rtkit.enable = true;
+            })
+
+        ]
+
+    );
 }

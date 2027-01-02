@@ -1,30 +1,29 @@
 # Copyright (C) 2026 Mason Heuberger (Azutech)
 # SPDX-License-Identifier: AGPL-3.0-or-later
+
+{ inputs, config, lib, pkgs, ... }: 
+
 {
-  inputs,
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  options.modules.programs.firefox = {
-    enable = lib.mkEnableOption "programs.firefox";
+    options.modules.programs.firefox = {
+        enable = lib.mkEnableOption "programs.firefox";
 
-    disable-libadwaita-theming = lib.mkEnableOption "programs.firefox.disable-libadwaita-theming";
-  };
+        disable-libadwaita-theming = lib.mkEnableOption "programs.firefox.disable-libadwaita-theming";
+    };
 
-  config = lib.mkIf config.modules.programs.firefox.enable (
-    lib.mkMerge [
-      {
-        programs.firefox.enable = true;
-      }
+    config = lib.mkIf config.modules.programs.firefox.enable (
 
-      (lib.mkIf config.modules.programs.firefox.disable-libadwaita-theming {
-        programs.firefox.preferences = {
-          # disable libadwaita theming for Firefox
-          "widget.gtk.libadwaita-colors.enabled" = false;
-        };
-      })
-    ]
-  );
+        lib.mkMerge [
+            {
+                programs.firefox.enable = true;
+            }
+
+            (lib.mkIf config.modules.programs.firefox.disable-libadwaita-theming {
+                programs.firefox.preferences = {
+                    # disable libadwaita theming for Firefox
+                    "widget.gtk.libadwaita-colors.enabled" = false;
+                };
+            })
+        ]
+
+    );
 }

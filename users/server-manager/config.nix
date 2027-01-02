@@ -1,12 +1,9 @@
 # NTS - add lic if modified
+
+{ inputs, config, lib, pkgs, ... }: 
+
 {
-  inputs,
-  config,
-  lib,
-  pkgs,
-  ...
-}: {
-  modules = {
-    sops.enable = true;
-  };
+    modules = {
+        sops.enable = true;
+    };
 }
